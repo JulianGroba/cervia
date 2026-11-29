@@ -7,7 +7,7 @@
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Propuesta y prototipo para la **Asociación Cervexeira Viguesa**: un local de cata con barra en el centro de Vigo, sin elaboración propia.
+Web pública, PWA y app Android para la **Asociación Cervexeira Viguesa**: un local de cata con barra en el centro de Vigo, sin elaboración propia.
 
 ![CERVIA · resumen, catas, turnos y stock](propuesta/web-demo.gif)
 
@@ -67,8 +67,8 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Historial de cambios |
 | [`supabase/`](supabase/) | Migración, seed y smoke test de la persistencia |
 | [`scripts/test-supabase.ps1`](scripts/test-supabase.ps1) | Validación local de Supabase con Docker |
-| [`apps/web`](apps/web) | Web Next.js 16 + React 19 (esqueleto con login Supabase) |
-| [`apps/app`](apps/app) | App Android Expo 58 + React Native (esqueleto con login) |
+| [`apps/web`](apps/web) | Web Next.js 16 + React 19: login Supabase y pantallas demo de catas, turnos y stock |
+| [`apps/app`](apps/app) | App Android Expo 58 + React Native: esqueleto con login |
 | [`packages/core`](packages/core) | Tipos, dinero, reparto, Zod y tests |
 | [`packages/ui`](packages/ui) | Tokens de diseño compartidos |
 
