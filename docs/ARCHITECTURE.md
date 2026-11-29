@@ -26,13 +26,13 @@ Cloudflare Pages (frontend estático)
 - **GitHub Pages**: solo demo pública; repo sin datos reales.
 - **Google Play**: distribución de la app.
 
-## Estructura objetivo
+## Estructura
 
 ```text
 cervia/
 ├─ apps/
-│  ├─ web/            Next.js/React + TypeScript + PWA
-│  └─ app/            Expo + React Native + SQLite
+│  ├─ web/            Next.js 16 + React 19 + TypeScript + PWA
+│  └─ app/            Expo 58 + React Native + SQLite
 ├─ packages/
 │  ├─ core/           tipos, Zod, precios, stock, reparto, cliente Supabase
 │  └─ ui/             tokens y componentes
@@ -43,6 +43,8 @@ cervia/
 ├─ docs/              arquitectura, Supabase, changelog, runbook
 └─ prototipo/         demo/referencia (no producción)
 ```
+
+**Estado del esqueleto:** `apps/web` compila y tiene login Supabase; `apps/app` exporta bundle Android y tiene login con SecureStore; `packages/core` tiene tipos, dinero, reparto y schemas Zod con tests; `packages/ui` tiene tokens. Las pantallas de negocio y las consultas/RPC quedan por conectar.
 
 ## Roles
 

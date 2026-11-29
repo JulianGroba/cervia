@@ -14,7 +14,8 @@ Objetivo: web pública + área de socios/PWA + app Android para gestionar catas,
 - `demo.html` es una demo autocontenida generada desde el prototipo.
 - GitHub Pages publica la rama `prototipo`.
 - La persistencia real **no está conectada**. El esquema Supabase está **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto Supabase real.
-- No hay monorepo de producción todavía. `apps/`, `packages/` y `supabase/` son el objetivo.
+- El monorepo de producción está **esqueletado**: `apps/web` (Next.js), `apps/app` (Expo), `packages/core` y `packages/ui`. Typecheck, lint, tests y build web pasan; la app exporta bundle Android.
+- El login de web y app ya usa Supabase Auth. Las pantallas de catas, turnos, barra, stock y votos están pendientes de conectar.
 
 ## Stack objetivo
 
@@ -41,9 +42,17 @@ Flujo: `feat/...` o `fix/...` desde `dev` → PR a `dev` → verificar → `dev`
 ## Comandos actuales
 
 ```bash
+npm install
+npm run web:dev
+npm run web:build
+npm run app:start
+npm run app:export
+npm run typecheck
+npm run lint
+npm test
+npm run test:supabase
 node --check prototipo/assets/app.js
 node scripts/build-demo.js
-pwsh scripts/test-supabase.ps1
 python -m http.server 8765 --directory prototipo
 ```
 

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "CERVIA",
+    "slug": "cervia",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "scheme": "cervia",
+    "android": {
+      "package": "gal.cervia.app"
+    },
+    "ios": {
+      "bundleIdentifier": "gal.cervia.app"
+    }
+  }
+}

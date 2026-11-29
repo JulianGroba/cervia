@@ -35,7 +35,7 @@ supabase db push
 Con Docker (PostgreSQL 16) y un stub de `auth`/`storage`:
 
 ```bash
-pwsh scripts/test-supabase.ps1
+npm run test:supabase
 ```
 
 El script aplica `supabase/test/stub-local.sql`, la migración, el seed y `supabase/test/smoke.sql`. Cubre:
@@ -90,6 +90,7 @@ Reglas:
 - `service_role` nunca en frontend/app; solo Edge Functions/CI.
 - Las RPC validan rol aunque la UI oculte el botón.
 - Las vistas públicas no incluyen coste, PII ni saldos.
+- `stock_existencias` no incluye coste; el coste solo se obtiene con `stock_barra()`, que exige barra/junta.
 
 ## 5. Pruebas RLS y RPC
 
@@ -126,11 +127,11 @@ supabase test db
 
 ## 7. Variables de entorno
 
-Web (Vite):
+Web (Next.js):
 
 ```env
-VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
 App (Expo):
@@ -185,6 +186,8 @@ jobs:
 
 ## 9. Conectar el frontend
 
+- `apps/web` y `apps/app` ya tienen un **login de esqueleto** con Supabase Auth (email/contraseña); la web usa `@supabase/supabase-js` y la app `expo-secure-store`.
+- Sin variables de entorno, ambos muestran un aviso y no fallan.
 - Instalar `@supabase/supabase-js`.
 - Crear un cliente único.
 - `supabase.auth.signInWithPassword` / `signInWithOtp`.

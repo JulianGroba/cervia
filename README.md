@@ -38,13 +38,44 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Historial de cambios |
 | [`supabase/`](supabase/) | Migración, seed y smoke test de la persistencia |
 | [`scripts/test-supabase.ps1`](scripts/test-supabase.ps1) | Validación local de Supabase con Docker |
+| [`apps/web`](apps/web) | Web Next.js 16 + React 19 (esqueleto con login Supabase) |
+| [`apps/app`](apps/app) | App Android Expo 58 + React Native (esqueleto con login) |
+| [`packages/core`](packages/core) | Tipos, dinero, reparto, Zod y tests |
+| [`packages/ui`](packages/ui) | Tokens de diseño compartidos |
 
 ## Estado
 
 - Web pública, área de socios, app Android y demo: **prototipadas**.
 - GitHub Pages: **publicado** desde la rama `prototipo`.
-- Persistencia real: **no conectada**. El esquema Supabase está **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto real.
-- Siguiente: probar Supabase real y montar el monorepo `apps/` + `packages/`.
+- Esquema Supabase: **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto real.
+- Monorepo de producción: **esqueleto creado** (`apps/web`, `apps/app`, `packages/core`, `packages/ui`).
+- `npm run typecheck`, `npm run lint`, `npm test` y `npm run web:build` pasan; la app exporta el bundle Android.
+- Login web y app conectado a Supabase; catas, turnos, stock y barra quedan por conectar.
+- Siguiente: conectar las pantallas a las tablas/RPC y desplegar la web en Cloudflare Pages.
+
+## Monorepo
+
+```text
+apps/web     Next.js 16 + React 19 + Supabase
+apps/app     Expo 58 + React Native + Supabase
+packages/core  tipos, dinero, reparto, Zod
+packages/ui    tokens
+supabase/      migraciones, seed y smoke test
+```
+
+```bash
+npm install
+npm run web:dev          # web en localhost:3000
+npm run web:build        # build de producción
+npm run app:start        # Expo
+npm run app:export       # bundle Android
+npm run typecheck
+npm run lint
+npm test
+npm run test:supabase    # validación SQL con Docker
+```
+
+La web y la app muestran el login de Supabase si existen `NEXT_PUBLIC_*` / `EXPO_PUBLIC_*`. Sin claves, enseñan un aviso y no fallan.
 
 ## Documentación y reglas
 

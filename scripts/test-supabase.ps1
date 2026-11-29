@@ -1,5 +1,5 @@
 # Levanta un Postgres 16 en Docker, aplica stub + migración + seed + smoke test.
-# Uso: pwsh scripts/test-supabase.ps1
+# Uso: npm run test:supabase
 $ErrorActionPreference = "Stop"
 
 $raiz = Split-Path -Parent $PSScriptRoot

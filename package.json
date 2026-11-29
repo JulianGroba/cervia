@@ -1,0 +1,26 @@
+{
+  "name": "cervia",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @cervia/web",
+    "web:dev": "npm run dev -w @cervia/web",
+    "web:build": "npm run build -w @cervia/web",
+    "app:start": "npm run start -w @cervia/app",
+    "app:android": "npm run android -w @cervia/app",
+    "app:export": "npm run export:android -w @cervia/app",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "build:demo": "node scripts/build-demo.js",
+    "test:supabase": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-supabase.ps1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
