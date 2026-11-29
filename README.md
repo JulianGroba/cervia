@@ -12,7 +12,7 @@ Propuesta y prototipo para la **Asociación Cervexeira Viguesa**: un local de ca
   - `dev`: desarrollo.
   - `prototipo`: sitio estático publicado en Pages. **No se edita a mano**: se copia desde `main`.
 
-GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay persistencia real** (login, stock y votos se reinician). Para datos compartidos hace falta la API + PostgreSQL en la Raspberry Pi o en un VPS.
+GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay persistencia real** (login, stock y votos se reinician). Para datos compartidos hace falta la API + PostgreSQL (Supabase, Raspberry Pi o VPS).
 
 ## Qué hay aquí
 
@@ -31,6 +31,29 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`prototipo/socios.html`](prototipo/socios.html) | Área de socios: agenda, turnos, votaciones, barra, stock, documentos y socios |
 | [`scripts/generar-iconos.py`](scripts/generar-iconos.py) | Genera los iconos PNG de la PWA |
 | [`scripts/build-demo.js`](scripts/build-demo.js) | Regenera `demo.html` desde el prototipo |
+| [`ENGINEERING_STANDARD.md`](ENGINEERING_STANDARD.md) | Estándar normativo adaptado: seguridad, RLS, límites, verificación y ramas |
+| [`AGENTS.md`](AGENTS.md) | Fuente de verdad funcional y reglas para agentes |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Arquitectura objetivo: web/PWA + app + Supabase |
+| [`docs/SUPABASE.md`](docs/SUPABASE.md) | Persistencia, RLS, límites, backups y puesta en marcha |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Historial de cambios |
+
+## Estado
+
+- Web pública, área de socios, app Android y demo: **prototipadas**.
+- GitHub Pages: **publicado** desde la rama `prototipo`.
+- Persistencia real: **no conectada**. Hay un borrador local de Supabase, sin commit y pendiente de validar RLS/RPC.
+- Siguiente: validar Supabase y montar el monorepo `apps/` + `packages/`.
+
+## Documentación y reglas
+
+- [`ENGINEERING_STANDARD.md`](ENGINEERING_STANDARD.md) es **normativo**: se aplica a cualquier cambio.
+- [`AGENTS.md`](AGENTS.md) es la fuente funcional y las reglas para agentes.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) define el stack objetivo.
+- [`docs/SUPABASE.md`](docs/SUPABASE.md) explica la persistencia, RLS y backups.
+- [`docs/CHANGELOG.md`](docs/CHANGELOG.md) registra los cambios relevantes.
+- El prototipo (`prototipo/`, `demo.html`) es referencia/demo, **no producción**.
+- `service_role` nunca en el frontend; la `anon key` es pública y la seguridad es RLS.
+- Datos reales de socios/económicos nunca en el repo.
 
 ## Demo en un solo archivo
 
