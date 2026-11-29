@@ -1,0 +1,21 @@
+{
+  "name": "CERVIA · Asociación Cervexeira Viguesa",
+  "short_name": "CERVIA",
+  "description": "Catas, consumos e inventario de la Asociación Cervexeira Viguesa.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171210",
+  "theme_color": "#171210",
+  "categories": ["food", "education", "social"],
+  "icons": [
+    { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Próximas catas", "short_name": "Catas", "url": "./index.html#catas" },
+    { "name": "Área de socios", "short_name": "Socios", "url": "./socios.html" }
+  ]
+}

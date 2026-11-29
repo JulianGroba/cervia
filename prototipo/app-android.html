@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERVIA · app Android · modo barra (concepto)</title>
+<style>
+  :root {
+    --tinta: #171210;
+    --tinta-2: #211a16;
+    --crema: #fffdf8;
+    --ambar: #e3a128;
+    --ambar-2: #f2c369;
+    --cobre: #b9622b;
+    --gris: rgba(255, 253, 248, .55);
+    --linea: rgba(255, 253, 248, .12);
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: var(--sans); color: var(--crema);
+    background: #0d0a08;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pantalla {
+    width: 100%; max-width: 390px; height: 100vh; max-height: 844px;
+    background: var(--tinta);
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 0 14px 10px; overflow: hidden; position: relative;
+  }
+  .pantalla::before {
+    content: ""; position: absolute; inset: -30% -40% auto auto; width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(227, 161, 40, .16), transparent 65%);
+    pointer-events: none;
+  }
+  .estado {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 2px 0; font-size: 11px; font-weight: 600; color: rgba(255, 253, 248, .8);
+    position: relative; z-index: 1;
+  }
+  .estado__iconos { display: flex; align-items: center; gap: 5px; }
+  .estado__iconos i { display: block; background: currentColor; border-radius: 2px; }
+  .estado__iconos .sig { width: 3px; height: 6px; opacity: .5; }
+  .estado__iconos .sig:nth-child(2) { height: 8px; }
+  .estado__iconos .sig:nth-child(3) { height: 10px; opacity: .8; }
+  .bateria { width: 18px; height: 9px; border: 1px solid currentColor; border-radius: 2px; position: relative; }
+  .bateria::after { content: ""; position: absolute; inset: 1.5px; right: 5px; background: currentColor; border-radius: 1px; }
+  .bateria::before { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 4px; background: currentColor; border-radius: 0 1px 1px 0; }
+
+  .cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+  .cab small { font-size: 9px; letter-spacing: .18em; color: var(--ambar); font-weight: 700; }
+  .cab h1 { font-size: 20px; margin: 1px 0 0; font-weight: 650; letter-spacing: -.02em; }
+  .turno {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(111, 140, 78, .16); color: #b7cf9d;
+    font-size: 9.5px; font-weight: 650; padding: 5px 8px; border-radius: 999px;
+  }
+  .turno i { width: 5px; height: 5px; border-radius: 50%; background: #9dbb80; }
+
+  .offline {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(227, 161, 40, .1); border: 1px solid rgba(227, 161, 40, .28);
+    color: var(--ambar-2); font-size: 10px; padding: 7px 10px; border-radius: 9px;
+  }
+  .offline svg { flex: none; }
+  .offline b { font-weight: 650; }
+
+  .cliente { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cliente__label { font-size: 8.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--gris); font-weight: 700; }
+  .cliente__opts { display: flex; gap: 3px; background: rgba(255, 253, 248, .05); padding: 3px; border-radius: 999px; border: 1px solid var(--linea); }
+  .cli { border: 0; background: transparent; color: var(--gris); font-size: 9.5px; font-weight: 650; padding: 4px 9px; border-radius: 999px; }
+  .cli.sel { background: var(--ambar); color: var(--tinta); }
+
+  .socio {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--tinta-2); border: 1px solid var(--linea);
+    padding: 9px 11px; border-radius: 12px;
+  }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+    background: linear-gradient(145deg, var(--ambar), var(--cobre)); color: var(--tinta);
+  }
+  .avatar.invitado { background: rgba(255, 253, 248, .12); color: var(--crema); border: 1px dashed rgba(255, 253, 248, .28); }
+  .socio__datos { flex: 1; min-width: 0; }
+  .socio__datos b { display: block; font-size: 13px; }
+  .socio__datos span { font-size: 10px; color: var(--gris); }
+  .socio__datos strong { color: var(--crema); font-weight: 650; }
+  .btn-qr {
+    display: grid; justify-items: center; gap: 2px; flex: none;
+    background: rgba(255, 253, 248, .07); border: 1px solid var(--linea);
+    color: var(--crema); border-radius: 9px; padding: 5px 8px; font-size: 8px; font-weight: 650;
+  }
+  .btn-qr:disabled { opacity: .35; }
+
+  .sec-cab { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+  .sec-cab h2 { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--gris); font-weight: 700; margin: 0; }
+  .sec-cab span { font-size: 9px; color: rgba(255, 253, 248, .35); }
+
+  .grifos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grifo {
+    display: grid; grid-template-columns: auto 1fr; gap: 1px 7px; align-items: center;
+    text-align: left; background: var(--tinta-2); border: 1px solid var(--linea);
+    border-radius: 10px; padding: 7px 9px; color: var(--crema); position: relative;
+    transition: border-color .15s, background .15s;
+  }
+  .grifo b {
+    grid-row: span 2; width: 23px; height: 23px; border-radius: 6px;
+    display: grid; place-items: center; font-size: 9.5px; font-weight: 700;
+    background: rgba(255, 253, 248, .07); color: var(--gris);
+  }
+  .grifo span { font-size: 10px; font-weight: 600; line-height: 1.15; }
+  .grifo i { font-style: normal; font-size: 8.5px; color: var(--gris); }
+  .grifo.sel { border-color: var(--ambar); background: rgba(227, 161, 40, .09); }
+  .grifo.sel b { background: var(--ambar); color: var(--tinta); }
+  .grifo.sel i { color: var(--ambar-2); }
+  .grifo:disabled { opacity: .45; }
+
+  .formatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .formato {
+    display: grid; gap: 1px; justify-items: center; padding: 7px 4px;
+    background: var(--tinta-2); border: 1px solid var(--linea); border-radius: 10px;
+    color: var(--crema); font-size: 10px; font-weight: 600;
+  }
+  .formato small { font-size: 8px; color: var(--gris); font-weight: 500; }
+  .formato b { font-size: 10.5px; color: var(--ambar-2); margin-top: 1px; }
+  .formato.sel { border-color: var(--ambar); background: rgba(227, 161, 40, .12); }
+
+  .resumen {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding: 8px 11px; border-radius: 11px;
+    background: rgba(255, 253, 248, .045); border: 1px dashed var(--linea);
+  }
+  .resumen div { display: grid; gap: 1px; font-size: 8.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); }
+  .resumen b { font-size: 15px; letter-spacing: -.01em; text-transform: none; color: var(--crema); font-weight: 650; }
+  .resumen div:last-child b { color: var(--ambar-2); }
+
+  .cobrar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--ambar); color: var(--tinta); border: 0; border-radius: 12px;
+    padding: 11px 15px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 24px -12px rgba(227, 161, 40, .9);
+  }
+  .cobrar span { font-size: 14px; }
+  .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: -3px; }
+  .acciones button {
+    padding: 7px; border-radius: 9px; border: 1px solid var(--linea);
+    background: transparent; color: var(--gris); font-size: 10px; font-weight: 600;
+  }
+
+  .ultimos { margin-top: 1px; }
+  .ultimos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+  .ultimos li {
+    display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 6px; align-items: baseline;
+    padding: 4px 0; border-bottom: 1px solid rgba(255, 253, 248, .07); font-size: 9px;
+  }
+  .ultimos li:last-child { border-bottom: 0; }
+  .ultimos li span { color: rgba(255, 253, 248, .35); font-variant-numeric: tabular-nums; }
+  .ultimos li b { font-weight: 600; }
+  .ultimos li em { grid-column: 2; grid-row: 2; font-style: normal; color: var(--gris); font-size: 8.5px; }
+  .ultimos li i { grid-row: span 2; font-style: normal; color: var(--ambar-2); font-weight: 650; font-size: 9.5px; text-align: right; }
+  .ultimos li i small { display: block; font-size: 7.5px; color: var(--ambar); font-weight: 600; }
+
+  .pie-app { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 8.5px; color: rgba(255, 253, 248, .38); }
+  .pie-app a { color: var(--ambar-2); font-weight: 600; }
+
+  .toast {
+    position: absolute; left: 14px; right: 14px; bottom: 12px;
+    background: #2f4a2a; color: #d9ecc9; border: 1px solid rgba(157, 187, 128, .35);
+    padding: 9px 11px; border-radius: 10px; font-size: 10.5px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    transform: translateY(120%); opacity: 0; transition: all .3s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none; z-index: 5;
+  }
+  .toast.ver { transform: none; opacity: 1; }
+  .toast b { color: #fff; }
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <div class="estado">
+    <span>18:42</span>
+    <div class="estado__iconos" aria-hidden="true">
+      <i class="sig"></i><i class="sig"></i><i class="sig"></i>
+      <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 5.5a10 10 0 0 1 14 0M4 8.5a6 6 0 0 1 8 0M7 11h2"/></svg>
+      <span class="bateria"></span>
+    </div>
+  </div>
+
+  <header class="cab">
+    <div>
+      <small>CERVIA · APP ANDROID</small>
+      <h1>Modo barra</h1>
+    </div>
+    <span class="turno"><i></i> Turno de Brais</span>
+  </header>
+
+  <div class="offline">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h.01M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><path d="M3 3l18 18"/></svg>
+    <span><b>Sin conexión.</b> 3 consumos guardados en el móvil.</span>
+  </div>
+
+  <div class="cliente">
+    <span class="cliente__label">Tipo de cliente</span>
+    <div class="cliente__opts" id="cliente">
+      <button class="cli sel" data-cli="socio" type="button">Socio</button>
+      <button class="cli" data-cli="invitado" type="button">Invitado +0,50 €</button>
+    </div>
+  </div>
+
+  <section class="socio">
+    <span class="avatar" id="socio-avatar">BC</span>
+    <div class="socio__datos">
+      <b id="socio-nombre">Bea Calviño</b>
+      <span id="socio-detalle">Nº 041 · saldo <strong>24,50 €</strong></span>
+    </div>
+    <button class="btn-qr" type="button" id="btn-qr">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
+      QR
+    </button>
+  </section>
+
+  <section>
+    <div class="sec-cab"><h2>Grifo</h2><span>4 grifos</span></div>
+    <div class="grifos" id="grifos">
+      <button class="grifo sel" type="button" data-nombre="Ría Pale Ale" data-precios="1,1.6,2.6"><b>1</b><span>Ría Pale Ale</span><i>21,4 L · 71 %</i></button>
+      <button class="grifo" type="button" data-nombre="Maruxeira IPA" data-precios="1.2,1.9,3.1"><b>2</b><span>Maruxeira IPA</span><i>12,3 L · 41 %</i></button>
+      <button class="grifo" type="button" data-nombre="Ribeira Stout" data-precios="1.3,2,3.2"><b>3</b><span>Ribeira Stout</span><i>3,2 L · 11 %</i></button>
+      <button class="grifo" type="button" data-nombre="Grifo libre" disabled><b>4</b><span>Grifo libre</span><i>vacío · limpiar</i></button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-cab"><h2>Formato</h2><span>precio del grifo</span></div>
+    <div class="formatos" id="formatos">
+      <button class="formato" type="button" data-fmt="cata" data-ml="100"><span>Cata</span><small>100 ml</small><b>1,00 €</b></button>
+      <button class="formato sel" type="button" data-fmt="cana" data-ml="250"><span>Caña</span><small>250 ml</small><b>1,60 €</b></button>
+      <button class="formato" type="button" data-fmt="pinta" data-ml="400"><span>Pinta</span><small>400 ml</small><b>2,60 €</b></button>
+    </div>
+  </section>
+
+  <div class="resumen">
+    <div>Total<b id="total">1,60 €</b></div>
+    <div id="resumen-saldo-label">Saldo tras cobro<b id="saldo">22,90 €</b></div>
+  </div>
+
+  <button class="cobrar" id="btn-cobrar" type="button">
+    <span id="cobrar-texto">Cobrar al monedero</span><span id="importe">1,60 €</span>
+  </button>
+  <div class="acciones">
+    <button type="button">Cobrar en efectivo</button>
+    <button type="button">Invitación de la junta</button>
+  </div>
+
+  <div class="ultimos">
+    <div class="sec-cab"><h2>Últimos del turno</h2><span>11 · 25,60 €</span></div>
+    <ul>
+      <li><span>18:38</span><b>Bea Calviño</b><em>Caña · Ría Pale Ale</em><i>1,60 €</i></li>
+      <li><span>18:31</span><b>Antón Ferro</b><em>Pinta · Maruxeira IPA</em><i>3,10 €</i></li>
+      <li><span>18:23</span><b>Mariña Couto</b><em>Cata · Ribeira Stout</em><i>1,30 €</i></li>
+      <li><span>18:05</span><b>Brais Otero</b><em>Caña · Ría Pale Ale</em><i>0,80 €<small>−50 % barra</small></i></li>
+    </ul>
+  </div>
+
+  <div class="pie-app">
+    <span>Última sincronización · 18:38</span>
+    <a href="#" onclick="return false">Ver turno (11)</a>
+  </div>
+
+  <div class="toast" id="toast">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4.5 4.5L19 7"/></svg>
+    <span><b>Consumo guardado.</b> Se enviará al recuperar conexión.</span>
+  </div>
+</div>
+
+<script>
+  const estado = {
+    cliente: "socio",
+    grifo: { nombre: "Ría Pale Ale", precios: { cata: 1, cana: 1.6, pinta: 2.6 } },
+    formato: "cana",
+    saldo: 24.5,
+    recargo: 0.5
+  };
+
+  const eur = n => n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const totalEl = document.getElementById("total");
+  const saldoEl = document.getElementById("saldo");
+  const importeEl = document.getElementById("importe");
+  const cobrarTexto = document.getElementById("cobrar-texto");
+  const saldoLabel = document.getElementById("resumen-saldo-label");
+
+  function base() { return estado.grifo.precios[estado.formato] || 0; }
+  function total() { return base() + (estado.cliente === "invitado" ? estado.recargo : 0); }
+
+  function pintar() {
+    const t = total();
+    totalEl.textContent = eur(t);
+    importeEl.textContent = eur(t);
+
+    if (estado.cliente === "invitado") {
+      cobrarTexto.textContent = "Cobrar en efectivo";
+      saldoLabel.innerHTML = "Pago<b>Efectivo</b>";
+    } else {
+      cobrarTexto.textContent = "Cobrar al monedero";
+      saldoLabel.innerHTML = `Saldo tras cobro<b id="saldo">${eur(estado.saldo - t)}</b>`;
+    }
+  }
+
+  document.getElementById("cliente").addEventListener("click", e => {
+    const b = e.target.closest("[data-cli]");
+    if (!b) return;
+    estado.cliente = b.dataset.cli;
+    document.querySelectorAll(".cli").forEach(x => x.classList.toggle("sel", x === b));
+
+    const avatar = document.getElementById("socio-avatar");
+    const nombre = document.getElementById("socio-nombre");
+    const detalle = document.getElementById("socio-detalle");
+
+    if (estado.cliente === "invitado") {
+      avatar.textContent = "IN";
+      avatar.classList.add("invitado");
+      nombre.textContent = "Invitado sin carné";
+      detalle.innerHTML = "Pago en efectivo · <strong>+0,50 €</strong> por consumición";
+      document.getElementById("btn-qr").disabled = true;
+    } else {
+      avatar.textContent = "BC";
+      avatar.classList.remove("invitado");
+      nombre.textContent = "Bea Calviño";
+      detalle.innerHTML = `Nº 041 · saldo <strong>${eur(estado.saldo)}</strong>`;
+      document.getElementById("btn-qr").disabled = false;
+    }
+    pintar();
+  });
+
+  document.getElementById("formatos").addEventListener("click", e => {
+    const b = e.target.closest(".formato");
+    if (!b) return;
+    document.querySelectorAll(".formato").forEach(x => x.classList.toggle("sel", x === b));
+    estado.formato = b.dataset.fmt;
+    pintar();
+  });
+
+  document.getElementById("grifos").addEventListener("click", e => {
+    const b = e.target.closest(".grifo");
+    if (!b || b.disabled) return;
+    document.querySelectorAll(".grifo").forEach(x => x.classList.toggle("sel", x === b));
+
+    const precios = b.dataset.precios.split(",").map(Number);
+    estado.grifo = {
+      nombre: b.dataset.nombre,
+      precios: { cata: precios[0], cana: precios[1], pinta: precios[2] }
+    };
+
+    document.querySelectorAll(".formato").forEach(f => {
+      const p = estado.grifo.precios[f.dataset.fmt];
+      f.querySelector("b").textContent = eur(p);
+    });
+    pintar();
+  });
+
+  document.getElementById("btn-cobrar").addEventListener("click", () => {
+    if (estado.cliente === "socio") estado.saldo = Math.round((estado.saldo - total()) * 100) / 100;
+    pintar();
+
+    const t = document.getElementById("toast");
+    t.classList.add("ver");
+    setTimeout(() => t.classList.remove("ver"), 2200);
+  });
+
+  document.getElementById("btn-qr").addEventListener("click", () => {
+    const t = document.getElementById("toast");
+    t.classList.add("ver");
+    setTimeout(() => t.classList.remove("ver"), 1600);
+  });
+
+  pintar();
+</script>
+</body>
+</html>

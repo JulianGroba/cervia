@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de socios · CERVIA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
+<link rel="stylesheet" href="assets/estilos.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23171210'/%3E%3Ctext x='20' y='27' font-size='20' text-anchor='middle' fill='%23e3a128' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body class="app-body">
+
+<div class="app">
+  <!-- ============ LATERAL ============ -->
+  <aside class="lateral">
+    <a class="marca" href="index.html" title="Volver a la web pública">
+      <span class="marca__icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M7 8h8v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8Z"/>
+          <path d="M15 10h1.8a2.2 2.2 0 0 1 0 4.4H15"/>
+        </svg>
+      </span>
+      <span class="marca__txt"><strong>CERVIA</strong><small>Área de socios</small></span>
+    </a>
+
+    <nav class="lateral__grupo" aria-label="Secciones">
+      <span class="lateral__titulo">Mi actividad</span>
+      <button class="enlace-nav activo" data-vista="resumen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/></svg>
+        <span>Resumen</span>
+      </button>
+      <button class="enlace-nav" data-vista="catas">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg>
+        <span>Agenda</span>
+        <span class="contador">2</span>
+      </button>
+      <button class="enlace-nav" data-vista="votaciones">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4z"/><path d="M8 9V6h8v3"/><path d="m8.5 14 2.2 2.2 4.6-4.6"/></svg>
+        <span>Votaciones</span>
+        <span class="contador" id="badge-votos">1</span>
+      </button>
+      <button class="enlace-nav" data-vista="consumos">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h16l-2 12H6L4 4Z"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M6 8h12"/></svg>
+        <span>Consumos y barra</span>
+      </button>
+    </nav>
+
+    <nav class="lateral__grupo" aria-label="Gestión">
+      <span class="lateral__titulo">Gestión</span>
+      <button class="enlace-nav" data-vista="inventario">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        <span>Inventario</span>
+        <span class="contador contador--mal" id="badge-stock">3</span>
+      </button>
+      <button class="enlace-nav" data-vista="documentos">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 3h7l5 5v13H7V3Z"/><path d="M14 3v5h5"/><path d="M10 13h5M10 17h5"/></svg>
+        <span>Documentos</span>
+      </button>
+      <button class="enlace-nav" data-vista="socios">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+        <span>Socios y cuotas</span>
+      </button>
+    </nav>
+
+    <div class="lateral__pie">
+      <div class="usuario-mini">
+        <span class="avatar">BC</span>
+        <div><b>Bea Calviño</b><span>Socia · nº 041</span></div>
+      </div>
+      <button class="enlace-nav" id="btn-salir" style="margin-top:.4rem">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>
+        <span>Cerrar sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ PRINCIPAL ============ -->
+  <div class="principal">
+    <header class="barra-sup">
+      <a class="btn-volver" href="index.html" title="Ir a la web pública" aria-label="Ir a la web pública">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </a>
+      <div class="barra-sup__tit">
+        <b id="titulo-vista">Resumen</b>
+        <span id="fecha-hoy">Viernes, 4 de diciembre de 2026</span>
+      </div>
+      <div class="buscador">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busqueda-global" type="search" placeholder="Buscar en CERVIA…" aria-label="Buscar">
+      </div>
+      <span class="pildora pildora--info">Modo demo</span>
+      <button class="btn btn--tinta btn--s" data-abrir-modal>+ Movimiento</button>
+    </header>
+
+    <main class="contenido">
+
+      <!-- ---------- RESUMEN ---------- -->
+      <section class="vista activa" data-vista="resumen">
+        <div class="cab-vista">
+          <div>
+            <h1>Hola, Bea</h1>
+            <p>Tienes 2 catas apuntadas, una votación abierta y 3 avisos de stock.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <button class="btn btn--fantasma btn--s" data-ir="documentos">Documentos</button>
+            <button class="btn btn--tinta btn--s" data-ir="consumos">Abrir barra</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Monedero</span>
+              <span class="stat__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>
+            </div>
+            <b id="resumen-monedero">24,50 €</b>
+            <small>Última recarga: 10 nov</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Consumo del mes</span>
+              <span class="stat__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14l-2 12H7L5 4Z"/><path d="M9 20h6"/></svg></span>
+            </div>
+            <b>8,20 €</b>
+            <small>6 consumiciones · 1,9 L</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Catas apuntadas</span>
+              <span class="stat__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+            </div>
+            <b>2</b>
+            <small>Próxima: 5 de diciembre</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Alertas de stock</span>
+              <span class="stat__ico" style="background:rgba(191,69,48,.1);color:var(--rojo)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+            </div>
+            <b id="resumen-alertas">3</b>
+            <small>1 crítico · 2 bajo mínimo</small>
+          </article>
+        </div>
+
+        <div class="cols">
+          <article class="tarjeta panel">
+            <div class="panel__cab">
+              <h2>Tu próxima cata</h2>
+              <span>05 dic · 19:00</span>
+            </div>
+            <div style="display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap">
+              <div class="avatar" style="width:56px;height:56px;font-size:.9rem;border-radius:14px">IPA</div>
+              <div style="flex:1;min-width:180px">
+                <b style="font-family:var(--display);font-size:1.15rem;font-weight:600">Lúpulos del Pacífico</b>
+                <p style="font-size:.8rem;color:var(--gris);margin-top:.15rem">Cata comparada de IPA americanas · Local CERVIA</p>
+              </div>
+              <span class="pildora pildora--ok">Apuntada</span>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--linea);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--gris)">
+              <span>14 / 20 plazas · quedan 6</span>
+              <a href="#" style="color:var(--cobre);font-weight:650" data-toast="En el prototipo, aquí se descarga la ficha de cata en PDF.">Descargar ficha de cata (PDF)</a>
+            </div>
+          </article>
+
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Avisos de la junta</h2><span>4 nuevos</span></div>
+            <div class="aviso">
+              <span class="aviso__punto aviso__punto--mal"></span>
+              <div><b>Asamblea general · 12 dic</b><span>Orden del día y cuentas disponibles en Documentos.</span></div>
+            </div>
+            <div class="aviso">
+              <span class="aviso__punto"></span>
+              <div><b>Turno de limpieza de grifos</b><span>Sábado 28, 10:00. Faltan dos voluntarios.</span></div>
+            </div>
+            <div class="aviso">
+              <span class="aviso__punto aviso__punto--ok"></span>
+              <div><b>Nuevo grifo · Maruxeira IPA</b><span>Cerveza invitada. Ya en el grifo 2, a 1,90 € la caña.</span></div>
+            </div>
+            <div class="aviso">
+              <span class="aviso__punto"></span>
+              <div><b>Votación abierta · hasta el 15 dic</b><span>¿Qué cerveza subimos al grifo 3? <a href="#" data-ir="votaciones" style="color:var(--cobre);font-weight:650">Votar</a></span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cols">
+          <article class="tarjeta panel">
+            <div class="panel__cab">
+              <h2>Estado de los grifos</h2>
+              <button class="btn btn--fantasma btn--s" data-ir="consumos">Gestionar</button>
+            </div>
+            <div class="grifos" id="grifos-resumen"></div>
+          </article>
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Stock que pide atención</h2><span>3 avisos</span></div>
+            <div id="alertas-resumen"></div>
+          </article>
+        </div>
+
+        <div class="cols">
+          <article class="tarjeta panel">
+            <div class="panel__cab">
+              <h2>Turnos de barra</h2>
+              <button class="btn btn--fantasma btn--s" data-agenda-ir="turnos">Ver calendario</button>
+            </div>
+            <div id="turnos-resumen"></div>
+            <p class="form__nota" style="margin-top:.7rem">Jueves abre Mauri. Viernes y sábados, plaza libre.</p>
+          </article>
+
+          <article class="tarjeta panel">
+            <div class="panel__cab">
+              <h2>Votación abierta</h2>
+              <button class="btn btn--fantasma btn--s" data-ir="votaciones">Votar</button>
+            </div>
+            <div id="votacion-resumen"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- AGENDA: CATAS Y TURNOS ---------- -->
+      <section class="vista" data-vista="catas">
+        <div class="cab-vista">
+          <div>
+            <h1>Agenda</h1>
+            <p>Catas, xuntanzas y turnos de barra. Jueves abre Mauri; viernes y sábados, quien se apunte.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <div class="chips" id="tabs-agenda">
+              <button class="chip activo" data-agenda="catas">Catas</button>
+              <button class="chip" data-agenda="turnos">Turnos de barra</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-catas-agenda" style="display:grid;gap:1.2rem">
+          <div style="display:flex;justify-content:flex-end">
+            <div class="chips" id="filtros-catas">
+              <button class="chip activo" data-filtro="proximas">Próximas</button>
+              <button class="chip" data-filtro="pasadas">Historial</button>
+            </div>
+          </div>
+          <div class="lista-catas" id="lista-catas"></div>
+          <div id="historial-catas" style="display:none"></div>
+        </div>
+
+        <div id="panel-turnos" style="display:none">
+          <div class="turnos-reglas">
+            <div><b>Jueves</b><span>Mauri · fijo</span></div>
+            <div><b>Viernes y sábados</b><span>Libre · una persona por noche</span></div>
+            <div><b>Quien abre</b><span>−50 % en su consumición</span></div>
+          </div>
+          <div class="turnos-lista" id="lista-turnos"></div>
+          <p class="form__nota" style="margin-top:.9rem">Abrir incluye montar la barra, revisar los grifos y cerrar caja al final. Si no puedes cubrir tu turno, avisa en el grupo con 24 h.</p>
+        </div>
+      </section>
+
+      <!-- ---------- CONSUMOS ---------- -->
+      <section class="vista" data-vista="consumos">
+        <div class="cab-vista">
+          <div>
+            <h1>Consumos y barra</h1>
+            <p>Grifos con precio propio, botellas que se pueden compartir, invitados con recargo y monedero del socio.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <span class="pildora pildora--ok">Turno abierto · 18:40</span>
+            <span class="pildora pildora--alerta">Dto. barra −50 %</span>
+            <button class="btn btn--tinta btn--s" data-toast="En producción: cierre de caja en PDF y resumen para tesorería.">Cerrar caja</button>
+          </div>
+        </div>
+
+        <div class="turno">
+          <span class="avatar">BO</span>
+          <div>
+            <b>Brais Otero abrió el turno · 18:40</b>
+            <span>Su consumición propia tiene un −50 % automático mientras el turno esté abierto. El resto paga precio normal y los invitados, +0,50 € por consumición.</span>
+          </div>
+          <span class="pildora pildora--ok">Descuento activo</span>
+        </div>
+
+        <div class="grifos" id="grifos-completo"></div>
+
+        <article class="tarjeta panel">
+          <div class="panel__cab">
+            <h2>Registrar consumición</h2>
+            <span>Precio según grifo, formato o botella</span>
+          </div>
+
+          <div class="chips" id="tabs-consumo">
+            <button type="button" class="chip activo" data-consumo="grifo">De grifo</button>
+            <button type="button" class="chip" data-consumo="botella">Botella o lata · se puede compartir</button>
+          </div>
+
+          <div id="panel-grifo" style="margin-top:1rem">
+            <form class="form-inline" id="form-consumo">
+              <div class="campo">
+                <label for="c-socio">Socio o invitado</label>
+                <select id="c-socio"></select>
+              </div>
+              <div class="campo">
+                <label for="c-grifo">Grifo</label>
+                <select id="c-grifo"></select>
+              </div>
+              <div class="campo">
+                <label for="c-formato">Formato</label>
+                <select id="c-formato"></select>
+              </div>
+              <div class="campo">
+                <label for="c-pago">Pago</label>
+                <select id="c-pago">
+                  <option value="monedero">Monedero</option>
+                  <option value="efectivo">Efectivo</option>
+                  <option value="invitacion">Invitación junta</option>
+                </select>
+              </div>
+              <button class="btn btn--ambar" type="submit">Registrar</button>
+            </form>
+          </div>
+
+          <div id="panel-botella" style="display:none;margin-top:1rem">
+            <form id="form-botella" style="display:grid;gap:.85rem">
+              <div class="form-botella__fila">
+                <div class="campo">
+                  <label for="b-botella">Botella</label>
+                  <select id="b-botella"></select>
+                </div>
+                <div class="campo">
+                  <label for="b-pago">Pago (socios)</label>
+                  <select id="b-pago">
+                    <option value="monedero">Monedero</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="invitacion">Invitación junta</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label>Precio</label>
+                  <div class="precio-caja" id="b-precio">—</div>
+                </div>
+              </div>
+              <div class="campo">
+                <label>Entre quién se comparte <span class="tenue" id="b-cuenta" style="text-transform:none;letter-spacing:0">0 seleccionados</span></label>
+                <div class="participantes" id="b-participantes"></div>
+              </div>
+              <div class="split">
+                <span id="b-split-texto">Selecciona al menos un socio</span>
+                <button class="btn btn--ambar btn--s" type="submit">Registrar botella</button>
+              </div>
+            </form>
+          </div>
+
+          <p class="form__nota" id="nota-turno" style="margin-top:.85rem"></p>
+        </article>
+
+        <div class="cols">
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Consumos de hoy</h2><span id="total-hoy">0,00 €</span></div>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <thead><tr><th>Hora</th><th>Socio</th><th>Producto</th><th>Formato</th><th class="num">Importe</th><th>Pago</th></tr></thead>
+                <tbody id="tabla-consumos"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Mermas y roturas</h2><span>Noviembre</span></div>
+            <div class="aviso">
+              <span class="aviso__punto aviso__punto--mal"></span>
+              <div><b>Grifo 3 · Ribeira Stout</b><span>1,5 L de purga tras cambio de barril · 21 nov</span></div>
+            </div>
+            <div class="aviso">
+              <span class="aviso__punto"></span>
+              <div><b>Grifo 1 · Ría Pale Ale</b><span>0,8 L de espuma excesiva · 19 nov</span></div>
+            </div>
+            <div class="aviso">
+              <span class="aviso__punto"></span>
+              <div><b>Botella rota · Vella Porter 33 cl</b><span>Rotura en almacén · 18 nov</span></div>
+            </div>
+            <div style="margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--linea);display:flex;justify-content:space-between;font-size:.78rem">
+              <span style="color:var(--gris)">Merma acumulada del mes</span>
+              <b>2,6 L · 3,1 %</b>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- INVENTARIO ---------- -->
+      <section class="vista" data-vista="inventario">
+        <div class="cab-vista">
+          <div>
+            <h1>Cervezas y stock</h1>
+            <p>Botellas, latas y barriles. Alta rápida con unidades y PVP; ficha con tipo, descripción y foto si quieres.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <button class="btn btn--fantasma btn--s" data-toast="En la versión final, esto exporta el inventario a CSV.">Exportar CSV</button>
+            <button class="btn btn--tinta btn--s" id="btn-nueva-cerveza">+ Nueva cerveza</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Referencias</span></div>
+            <b id="inv-referencias">0</b><small>Cervezas distintas</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Unidades</span></div>
+            <b id="inv-unidades">0</b><small>Botellas y latas</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Barriles</span></div>
+            <b id="inv-barriles">0</b><small>Para los 4 grifos</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Bajo mínimo</span></div>
+            <b id="inv-bajos" style="color:var(--rojo)">0</b>
+            <small id="inv-valor">Valor del stock</small>
+          </article>
+        </div>
+
+        <p class="form__nota" style="margin-top:-.3rem">Como la libreta de la barra, pero sin perder páginas: carga con el formulario, descuenta con <b>−1</b> / <b>+1</b> o desde la barra. Todo movimiento queda apuntado y los contadores se actualizan solos.</p>
+
+        <article class="tarjeta panel">
+          <div class="panel__cab">
+            <h2>Carga rápida</h2>
+            <span>Elige cerveza y formato, indica unidades y precio</span>
+          </div>
+          <form class="form-carga" id="form-carga" style="margin-bottom:.2rem">
+            <div class="campo">
+              <label for="q-cerveza">Cerveza</label>
+              <select id="q-cerveza"></select>
+            </div>
+            <div class="campo">
+              <label for="q-formato">Formato</label>
+              <select id="q-formato"></select>
+            </div>
+            <div class="campo">
+              <label for="q-uds">Unidades</label>
+              <input id="q-uds" type="number" min="1" step="1" value="12">
+            </div>
+            <div class="campo">
+              <label for="q-pvp" id="q-pvp-label">PVP (€)</label>
+              <input id="q-pvp" type="number" min="0" step="0.10" placeholder="0,00">
+            </div>
+            <button class="btn btn--ambar" type="submit">Cargar</button>
+          </form>
+          <p class="form__nota" style="margin-top:.6rem">Si la cerveza o el formato no existe, usa “Nueva cerveza” para darla de alta con tipo, descripción y foto.</p>
+        </article>
+
+        <article class="tarjeta panel">
+          <div class="panel__cab">
+            <div class="filtros-barra">
+              <div class="chips" id="filtros-tipo"></div>
+              <select id="filtro-formato" aria-label="Filtrar por formato">
+                <option value="todos">Todos los formatos</option>
+              </select>
+              <input type="search" id="busca-cerveza" placeholder="Buscar cerveza o fábrica…" aria-label="Buscar cerveza">
+            </div>
+            <span id="contador-cervezas"></span>
+          </div>
+          <div class="tabla-wrap" id="tabla-cervezas"></div>
+        </article>
+
+        <article class="tarjeta panel">
+          <div class="panel__cab"><h2>Barra y gas</h2><span>Lo que no es cerveza</span></div>
+          <div class="tabla-wrap" id="tabla-barra"></div>
+        </article>
+
+        <article class="tarjeta panel">
+          <div class="panel__cab"><h2>Últimos movimientos</h2><span>Trazabilidad completa</span></div>
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead>
+                <tr><th>Fecha</th><th>Tipo</th><th>Artículo</th><th class="num">Cantidad</th><th>Responsable</th><th>Nota</th></tr>
+              </thead>
+              <tbody id="tabla-movimientos"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ---------- VOTACIONES ---------- -->
+      <section class="vista" data-vista="votaciones">
+        <div class="cab-vista">
+          <div>
+            <h1>Votaciones</h1>
+            <p>Decidimos entre todos qué cervezas traemos al grifo, qué estilos catamos y qué compramos.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <button class="btn btn--tinta btn--s" data-toast="En producción: la junta crea la votación, elige opciones y fecha de cierre.">+ Nueva votación</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Abiertas</span></div>
+            <b id="stat-abiertas">1</b><small>Cierra el 15 de diciembre</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Votos emitidos</span></div>
+            <b id="stat-votos">0</b><small>Solo socios</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Participación</span></div>
+            <b id="stat-participacion">0 %</b><small>Sobre 87 socios</small>
+          </article>
+          <article class="tarjeta stat">
+            <div class="stat__top"><span>Cerradas</span></div>
+            <b id="stat-cerradas">0</b><small>Resultados publicados</small>
+          </article>
+        </div>
+
+        <div class="votaciones" id="lista-votaciones"></div>
+      </section>
+
+      <!-- ---------- DOCUMENTOS ---------- -->
+      <section class="vista" data-vista="documentos">
+        <div class="cab-vista">
+          <div>
+            <h1>Documentos y recursos</h1>
+            <p>Actas, estatutos, guías de cata y material de la barra. Solo para socios.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <input type="search" id="busca-doc" placeholder="Filtrar documentos…" style="padding:.5rem .8rem;border-radius:999px;border:1px solid var(--linea-fuerte);background:var(--crema);font-size:.8rem">
+          </div>
+        </div>
+        <div class="cols">
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Junta y asambleas</h2><span>6 documentos</span></div>
+            <div class="docs" id="docs-junta"></div>
+          </article>
+          <article class="tarjeta panel">
+            <div class="panel__cab"><h2>Catas y barra</h2><span>5 documentos</span></div>
+            <div class="docs" id="docs-elab"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- SOCIOS ---------- -->
+      <section class="vista" data-vista="socios">
+        <div class="cab-vista">
+          <div>
+            <h1>Socios y cuotas</h1>
+            <p>Directorio interno, estado de cuotas de alta y roles de gestión.</p>
+          </div>
+          <div class="cab-vista__acc">
+            <input type="search" id="busca-socio" placeholder="Buscar socio…" style="padding:.5rem .8rem;border-radius:999px;border:1px solid var(--linea-fuerte);background:var(--crema);font-size:.8rem">
+            <button class="btn btn--tinta btn--s" data-toast="En producción: alta de socio con envío de invitación por correo.">+ Alta de socio</button>
+          </div>
+        </div>
+        <div class="stats">
+          <article class="tarjeta stat"><div class="stat__top"><span>Socios activos</span></div><b>87</b><small>+6 este año</small></article>
+          <article class="tarjeta stat"><div class="stat__top"><span>Altas cobradas</span></div><b>3.400 €</b><small>85 de 87 · 40 €</small></article>
+          <article class="tarjeta stat"><div class="stat__top"><span>Pendientes</span></div><b style="color:var(--cobre)">2</b><small>Altas sin cobrar</small></article>
+          <article class="tarjeta stat"><div class="stat__top"><span>Monedero total</span></div><b>612 €</b><small>Saldo de los socios en barra</small></article>
+        </div>
+        <article class="tarjeta panel">
+          <div class="panel__cab"><h2>Directorio</h2><span id="contador-socios"></span></div>
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead><tr><th>Nº</th><th>Socio</th><th>Rol</th><th>Alta</th><th>Cuota</th><th class="num">Monedero</th></tr></thead>
+              <tbody id="tabla-socios"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ NAVEGACIÓN MÓVIL ============ -->
+<nav class="nav-movil" aria-label="Navegación del área de socios">
+  <button data-vista="resumen" class="activo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button data-vista="catas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg>
+    <span>Agenda</span>
+  </button>
+  <button data-vista="consumos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4h16l-2 12H6L4 4Z"/><path d="M8 20h8M12 16v4M6 8h12"/></svg>
+    <span>Barra</span>
+  </button>
+  <button data-vista="inventario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+    <span>Stock</span>
+  </button>
+  <button data-vista="votaciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4z"/><path d="M8 9V6h8v3"/><path d="m8.5 14 2.2 2.2 4.6-4.6"/></svg>
+    <span>Votos</span>
+  </button>
+  <button data-vista="socios">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 20a5.5 5.5 0 0 0-3-4.9"/></svg>
+    <span>Socios</span>
+  </button>
+</nav>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login">
+  <div class="login__caja">
+    <div class="login__izq">
+      <span class="eyebrow eyebrow--claro">Área privada</span>
+      <h1>El local también está abierto cuando la puerta no.</h1>
+      <p>Catas, votaciones, monedero y el estado de la barra. Todo lo de dentro, en un sitio.</p>
+      <ul class="login__lista">
+        <li>Vota qué cervezas traemos</li>
+        <li>Consulta y recarga tu monedero</li>
+        <li>Accede a actas y documentación</li>
+      </ul>
+    </div>
+    <form class="login__der" id="form-login">
+      <h2>Entra en CERVIA</h2>
+      <div class="campo"><label for="l-email">Correo</label><input id="l-email" type="email" value="bea@cervia.gal" required></div>
+      <div class="campo"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" value="cervia2026" required></div>
+      <button class="btn btn--ambar btn--bloque" type="submit">Entrar</button>
+      <p class="login__demo"><b>Demo:</b> los datos ya están rellenos. Pulsa “Entrar” para ver el área de socios.</p>
+      <p class="login__volver"><a href="index.html">← Volver a la web pública</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL MOVIMIENTO ============ -->
+<div class="modal-fondo" id="modal">
+  <form class="modal" id="form-movimiento">
+    <div>
+      <h3>Registrar movimiento</h3>
+      <p>Apunta una entrada, una salida o una rotura. El stock se actualiza solo y queda el registro de quién lo hizo.</p>
+    </div>
+    <div class="modal__grid">
+      <div class="campo"><label for="m-tipo">Tipo</label>
+        <select id="m-tipo">
+          <option value="entrada">Entrada</option>
+          <option value="salida">Salida</option>
+          <option value="ajuste">Ajuste de inventario</option>
+          <option value="merma">Merma</option>
+        </select>
+      </div>
+      <div class="campo"><label for="m-art">Artículo</label><select id="m-art"></select></div>
+      <div class="campo"><label for="m-cant">Cantidad</label><input id="m-cant" type="number" min="0.01" step="1" value="1" required></div>
+      <div class="campo"><label for="m-resp">Responsable</label>
+        <select id="m-resp"><option>Bea Calviño</option><option>Xoán Rivas</option><option>Mariña Couto</option><option>Brais Otero</option></select>
+      </div>
+    </div>
+    <div class="campo"><label for="m-nota">Nota</label><input id="m-nota" type="text" placeholder="Proveedor, motivo, número de albarán…"></div>
+    <div class="modal__acc">
+      <button type="button" class="btn btn--fantasma btn--s" data-cerrar-modal>Cancelar</button>
+      <button type="submit" class="btn btn--tinta btn--s">Guardar movimiento</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ MODAL NUEVA CERVEZA ============ -->
+<div class="modal-fondo" id="modal-cerveza">
+  <form class="modal" id="form-cerveza" style="width:min(560px,100%)">
+    <div>
+      <h3>Nueva cerveza</h3>
+      <p>Alta de una referencia con su primera carga. La descripción y la foto son opcionales.</p>
+    </div>
+    <div class="modal__grid">
+      <div class="campo"><label for="n-nombre">Nombre</label><input id="n-nombre" type="text" placeholder="Ej. Saison da ría" required></div>
+      <div class="campo"><label for="n-tipo">Tipo</label>
+        <select id="n-tipo">
+          <option>Pale ale</option><option>IPA</option><option>Stout</option>
+          <option>Sour</option><option>Porter</option><option>Saison</option>
+          <option>Lager</option><option>Trigo</option><option>Sin gluten</option><option>Otra</option>
+        </select>
+      </div>
+      <div class="campo"><label for="n-fabrica">Fábrica / proveedor</label><input id="n-fabrica" type="text" placeholder="Opcional"></div>
+      <div class="campo"><label for="n-formato">Formato</label>
+        <select id="n-formato">
+          <option>Botella 33 cl</option><option>Lata 33 cl</option>
+          <option>Botella 75 cl</option><option>Barril 20 L</option><option>Barril 30 L</option>
+        </select>
+      </div>
+      <div class="campo"><label for="n-uds">Unidades</label><input id="n-uds" type="number" min="0" step="1" value="12"></div>
+      <div class="campo"><label for="n-pvp" id="n-pvp-label">PVP (€)</label><input id="n-pvp" type="number" min="0" step="0.10" placeholder="0,00"></div>
+    </div>
+    <div class="campo"><label for="n-desc">Descripción (opcional)</label><textarea id="n-desc" rows="2" style="min-height:64px" placeholder="Notas de cata, origen, por qué la traemos…"></textarea></div>
+    <div class="campo"><label for="n-foto">Foto (opcional)</label><input id="n-foto" type="file" accept="image/*"><img id="n-foto-preview" alt="" style="display:none;width:100%;max-height:130px;object-fit:cover;border-radius:9px;margin-top:.45rem"></div>
+    <div class="modal__acc">
+      <button type="button" class="btn btn--fantasma btn--s" data-cerrar-modal>Cancelar</button>
+      <button type="submit" class="btn btn--tinta btn--s">Guardar cerveza</button>
+    </div>
+  </form>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

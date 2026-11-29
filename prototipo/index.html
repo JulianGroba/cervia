@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERVIA · Asociación Cervexeira Viguesa</title>
+<meta name="description" content="Asociación para catar y disfrutar cervezas diferentes en Vigo. Catas, 4 grifos rotativos, botellas para compartir y votaciones para elegir la próxima cerveza.">
+<meta name="theme-color" content="#171210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
+<link rel="stylesheet" href="assets/estilos.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23171210'/%3E%3Ctext x='20' y='27' font-size='20' text-anchor='middle' fill='%23e3a128' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ===================== CABECERA ===================== -->
+<header class="cabecera" id="cabecera">
+  <div class="container cabecera__in">
+    <a class="marca" href="#inicio" aria-label="CERVIA, inicio">
+      <span class="marca__icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M7 8h8v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8Z"/>
+          <path d="M15 10h1.8a2.2 2.2 0 0 1 0 4.4H15"/>
+          <path d="M6 8c.8-1.3 2-2 3-2s2.2.7 3 2"/>
+          <path d="M8.5 3.5c.6.8.6 1.6 0 2.4M11.5 3c.6.8.6 1.6 0 2.4"/>
+        </svg>
+      </span>
+      <span class="marca__txt">
+        <strong>CERVIA</strong>
+        <small>Asociación Cervexeira Viguesa</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#asociacion">La asociación</a>
+      <a href="#catas">Catas</a>
+      <a href="#votaciones">Votaciones</a>
+      <a href="#sala">El local</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="cabecera__acc">
+      <a class="btn btn--fantasma btn--s" href="socios.html">Entrar</a>
+      <a class="btn btn--ambar btn--s" href="#asociate">Hazte socio</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div class="hero__fondo grano"></div>
+  <div class="container hero__in">
+    <div>
+      <span class="hero__tag"><i></i> Vigo · Beiramar · desde 2019</span>
+      <h1>Cervexa diferente.<br>Servida para <em>compartir</em>.</h1>
+      <p class="hero__sub">
+        Somos CERVIA, una asociación de amantes de la cerveza en Vigo.
+        Catamos, descubrimos y servimos referencias que no encontrarás en el
+        supermercado. Aquí no se elabora: aquí se disfruta.
+      </p>
+      <div class="hero__acciones">
+        <a class="btn btn--ambar" href="#catas">Ver próximas catas</a>
+        <a class="btn btn--claro" href="socios.html">Acceso socios</a>
+      </div>
+      <p class="hero__nota">87 socios · 4 grifos rotativos · 120 referencias al año · 1 local en el centro de Vigo</p>
+    </div>
+
+    <div class="hero__panel">
+      <article class="ficha-cata">
+        <div class="ficha-cata__cab">
+          <span>Próxima cata</span>
+          <span class="pildora pildora--ambar">Precio de socio</span>
+        </div>
+        <h3>Lúpulos del Pacífico</h3>
+        <p>Cata comparada de IPA americanas · 6 referencias · guía de notas incluida.</p>
+        <div class="ficha-cata__fecha">
+          <div class="ficha-cata__dia">05</div>
+          <div class="ficha-cata__mes">
+            <b>Diciembre 2026</b>
+            Sábado · 19:00 h
+          </div>
+        </div>
+        <div class="ficha-cata__plazas">
+          <span>Plazas</span><span>14 / 20</span>
+        </div>
+        <div class="barra"><i style="width:70%"></i></div>
+        <div style="margin-top:1.1rem">
+          <a class="btn btn--ambar btn--bloque btn--s" href="socios.html">Apuntarme</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="cifras">
+  <div class="container cifras__in">
+    <div class="cifra"><b>87</b><span>Socios activos</span></div>
+    <div class="cifra"><b>12</b><span>Catas al año</span></div>
+    <div class="cifra"><b>120</b><span>Referencias al año</span></div>
+    <div class="cifra"><b>2019</b><span>Desde la primera cata</span></div>
+  </div>
+</div>
+
+<!-- ===================== QUÉ HACEMOS ===================== -->
+<section class="seccion seccion--papel" id="asociacion">
+  <div class="container">
+    <div class="seccion__cab">
+      <div>
+        <span class="eyebrow">Qué hacemos</span>
+        <h2>Una asociación, tres formas de sentarse a la mesa</h2>
+      </div>
+      <p>No hace falta saber de cerveza para entrar. Hace falta curiosidad, y ganas de probar cosas nuevas con gente que también las tiene.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="tarjeta actividad">
+        <div class="actividad__ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M6 9h9v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Z"/>
+            <path d="M15 11h1.6a2.2 2.2 0 0 1 0 4.4H15"/>
+            <path d="M9 6c.7-1 1.6-1.5 2.4-1.5S13.3 5 14 6"/>
+          </svg>
+        </div>
+        <h3>Catar</h3>
+        <p>Una cata al mes, guiada y con fichas de notas. Estilos clásicos, cervezas locales y rarezas que no llegan a los lineales.</p>
+        <a class="actividad__link" href="#catas">Ver calendario de catas →</a>
+      </article>
+
+      <article class="tarjeta actividad">
+        <div class="actividad__ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.8-3.8"/>
+            <path d="M8 11h6M11 8v6"/>
+          </svg>
+        </div>
+        <h3>Descubrir</h3>
+        <p>Cuatro grifos que cambian cada pocas semanas, cervezas invitadas y presentaciones de pequeñas fábricas. Tú eliges qué traemos con las votaciones.</p>
+        <a class="actividad__link" href="#votaciones">Ver grifos y votaciones →</a>
+      </article>
+
+      <article class="tarjeta actividad">
+        <div class="actividad__ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="9" cy="8" r="3"/>
+            <path d="M3.5 20a5.5 5.5 0 0 1 11 0"/>
+            <path d="M16 5.5a3 3 0 0 1 0 5.6M18 20a5.5 5.5 0 0 0-3-4.9"/>
+          </svg>
+        </div>
+        <h3>Compartir</h3>
+        <p>Barra de socios, botellas que se dividen entre varios y xuntanzas donde lo importante es la mesa. Aquí se viene a probar, no a producir.</p>
+        <a class="actividad__link" href="#sala">Conoce el local →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATAS ===================== -->
+<section class="seccion seccion--clara" id="catas">
+  <div class="container">
+    <div class="seccion__cab">
+      <div>
+        <span class="eyebrow">Calendario</span>
+        <h2>Próximas catas y xuntanzas</h2>
+      </div>
+      <p>Las catas son para socios. Si aún no lo eres, puedes venir a una como invitado: escríbenos y te guardamos sitio.</p>
+    </div>
+
+    <div class="catas">
+      <article class="cata">
+        <div class="cata__fecha"><b>05</b><span>Dic</span></div>
+        <div class="cata__info">
+          <h3>Lúpulos del Pacífico · IPA americanas</h3>
+          <div class="cata__meta">
+            <span>19:00 h</span><span>Local CERVIA</span><span>6 referencias</span><span>Guía: Mariña Couto</span>
+          </div>
+        </div>
+        <div class="cata__estado">
+          <div class="cata__plazas">
+            <div class="barra"><i style="width:70%"></i></div>
+            <small>14 / 20 plazas</small>
+          </div>
+          <a class="btn btn--tinta btn--s" href="socios.html">Apuntarme</a>
+        </div>
+      </article>
+
+      <article class="cata">
+        <div class="cata__fecha"><b>09</b><span>Ene</span></div>
+        <div class="cata__info">
+          <h3>Cervezas de abadía belgas</h3>
+          <div class="cata__meta">
+            <span>19:00 h</span><span>Local CERVIA</span><span>5 referencias</span><span>Guía: Xoán Rivas</span>
+          </div>
+        </div>
+        <div class="cata__estado">
+          <div class="cata__plazas">
+            <div class="barra"><i style="width:35%"></i></div>
+            <small>7 / 20 plazas</small>
+          </div>
+          <a class="btn btn--tinta btn--s" href="socios.html">Apuntarme</a>
+        </div>
+      </article>
+
+      <article class="cata">
+        <div class="cata__fecha"><b>13</b><span>Feb</span></div>
+        <div class="cata__info">
+          <h3>Maridaje con conservas de la ría</h3>
+          <div class="cata__meta">
+            <span>19:30 h</span><span>Local CERVIA</span><span>4 pases</span><span>Con A Conserveira</span>
+          </div>
+        </div>
+        <div class="cata__estado">
+          <div class="cata__plazas">
+            <div class="barra"><i style="width:55%"></i></div>
+            <small>11 / 20 plazas</small>
+          </div>
+          <a class="btn btn--tinta btn--s" href="socios.html">Apuntarme</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VOTACIONES ===================== -->
+<section class="seccion seccion--oscura" id="votaciones">
+  <div class="container" style="display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center">
+    <div>
+      <span class="eyebrow eyebrow--claro">Decidimos entre todos</span>
+      <h2 class="display" style="font-size:clamp(1.9rem,3.4vw,2.9rem);margin:.7rem 0 1rem">La próxima cerveza del grifo la eliges tú.</h2>
+      <p style="color:rgba(255,253,248,.62);font-size:.95rem;max-width:46ch">
+        Cada pocas semanas abrimos una votación para decidir qué referencia subimos a los grifos
+        y qué estilos catamos. Los socios proponen, votan y cambian su voto hasta el cierre.
+      </p>
+      <div style="margin-top:1.8rem;display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="btn btn--ambar" href="socios.html">Entrar y votar</a>
+        <a class="btn btn--claro" href="#asociate">Hazte socio</a>
+      </div>
+    </div>
+
+    <article class="tarjeta" style="padding:1.5rem">
+      <div class="panel__cab" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.9rem">
+        <span class="pildora pildora--ok">Votación abierta</span>
+        <span style="font-size:.72rem;color:var(--gris)">Cierra el 15 dic</span>
+      </div>
+      <h3 style="font-family:var(--display);font-size:1.35rem;font-weight:600;margin:0 0 .35rem">¿Qué cerveza subimos al grifo 3?</h3>
+      <p style="font-size:.8rem;color:var(--gris);margin:0 0 1.1rem">Solo socios · un voto por persona · se puede cambiar hasta el cierre</p>
+
+      <div style="display:grid;gap:.55rem">
+        <div style="display:grid;gap:.35rem">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem"><b>West Coast IPA</b><span style="color:var(--gris)">21 votos · 35 %</span></div>
+          <span class="barra" style="background:rgba(23,18,16,.08)"><i style="width:35%;background:var(--ambar)"></i></span>
+        </div>
+        <div style="display:grid;gap:.35rem">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem"><b>Sour de frambuesa</b><span style="color:var(--gris)">18 votos · 30 %</span></div>
+          <span class="barra" style="background:rgba(23,18,16,.08)"><i style="width:30%;background:linear-gradient(90deg,var(--cobre),var(--ambar))"></i></span>
+        </div>
+        <div style="display:grid;gap:.35rem">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem"><b>Saison da ría</b><span style="color:var(--gris)">12 votos · 20 %</span></div>
+          <span class="barra" style="background:rgba(23,18,16,.08)"><i style="width:20%;background:linear-gradient(90deg,var(--cobre),var(--ambar))"></i></span>
+        </div>
+        <div style="display:grid;gap:.35rem">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem"><b>Stout con café</b><span style="color:var(--gris)">9 votos · 15 %</span></div>
+          <span class="barra" style="background:rgba(23,18,16,.08)"><i style="width:15%;background:linear-gradient(90deg,var(--cobre),var(--ambar))"></i></span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--linea);font-size:.74rem;color:var(--gris);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+        <span><b style="color:var(--tinta)">60</b> votos emitidos</span>
+        <span>69 % de participación</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== LOCAL ===================== -->
+<section class="seccion seccion--papel" id="sala">
+  <div class="container espacio">
+    <div class="foto">
+      <div class="foto__pie">
+        <div>
+          <b>Local CERVIA</b>
+          <span>Rúa Heraclio Botana, 6 · Beiramar, Vigo</span>
+        </div>
+        <span class="pildora">Solo socios</span>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">El espacio</span>
+      <h2>Un local de cata con barra, no una fábrica</h2>
+      <p style="color:var(--gris);font-size:.94rem">
+        Aquí no elaboramos. Aquí se abre una botella, se compara, se pregunta y se comparte.
+        Cuatro grifos rotativos, una nevera con más de ochenta referencias y una mesa larga
+        para catas, charlas y presentaciones con cerveceros.
+      </p>
+      <ul class="espacio__lista">
+        <li>4 grifos rotativos con cervezas de pequeñas fábricas, a precio de socio.</li>
+        <li>Nevera con botellas y latas para llevar o compartir en el local.</li>
+        <li>Catas guiadas, maridajes y presentaciones de elaboradores.</li>
+        <li>Precio de socio en barra; los invitados abonan <strong>0,50 € de recargo por consumición</strong>.</li>
+        <li>Abierta a socios en horario de tarde y en las xornadas de cata.</li>
+      </ul>
+      <div style="margin-top:1.8rem">
+        <a class="btn btn--fantasma" href="#asociate">Hazte socio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ASOCIARSE ===================== -->
+<section class="seccion seccion--clara" id="asociate">
+  <div class="container">
+    <div class="socio-caja">
+      <div>
+        <span class="eyebrow">Hazte socio</span>
+        <h2>Entra por la puerta del local</h2>
+        <p>No pedimos experiencia, solo ganas de probar cosas distintas y de compartir mesa. La cuota de alta es única y cubre el carné, el alta y el mantenimiento del local.</p>
+        <ol class="pasos">
+          <li>Rellena el formulario de alta y cuéntanos qué te gusta beber.</li>
+          <li>La junta te da la bienvenida en la siguiente xuntanza.</li>
+          <li>Recibes tu carné digital y acceso al área de socios.</li>
+        </ol>
+      </div>
+      <div class="cuota">
+        <span class="eyebrow eyebrow--claro">Cuota de alta</span>
+        <div class="cuota__precio"><b>40 €</b><span>/ una vez · incluye carné</span></div>
+        <ul>
+          <li>Alta de socio y carné digital</li>
+          <li>Acceso al área privada y a las votaciones</li>
+          <li>Prioridad y precio de socio en las catas</li>
+          <li>Precio de socio en barra y botellas compartidas</li>
+          <li>Descuentos en comercios colaboradores</li>
+        </ul>
+        <a class="btn btn--ambar btn--bloque" href="#contacto">Solicitar alta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOTICIAS ===================== -->
+<section class="seccion seccion--papel" id="noticias">
+  <div class="container">
+    <div class="seccion__cab">
+      <div>
+        <span class="eyebrow">Cuaderno del local</span>
+        <h2>Lo último que ha pasado</h2>
+      </div>
+      <a class="btn btn--fantasma btn--s" href="#">Todas las noticias</a>
+    </div>
+    <div class="grid-3">
+      <article class="tarjeta noticia">
+        <span class="noticia__fecha">18 · noviembre 2026</span>
+        <h3>Nuevo grifo: Maruxeira IPA</h3>
+        <p>Cerveza invitada de Maruxeira. Entra en el grifo 2 a 1,90 € la caña. Habrá presentación con la fábrica en diciembre.</p>
+        <span class="actividad__link">Leer más →</span>
+      </article>
+      <article class="tarjeta noticia">
+        <span class="noticia__fecha">02 · noviembre 2026</span>
+        <h3>Colaboración con A Conserveira</h3>
+        <p>Preparamos cuatro pases de maridaje con conservas de la ría para la cata de febrero. Plazas limitadas.</p>
+        <span class="actividad__link">Leer más →</span>
+      </article>
+      <article class="tarjeta noticia">
+        <span class="noticia__fecha">21 · octubre 2026</span>
+        <h3>Asamblea general ordinaria</h3>
+        <p>Acta, cuentas del ejercicio y calendario del próximo año. Ya disponible en el área de socios.</p>
+        <span class="actividad__link">Leer más →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="seccion seccion--clara" id="contacto">
+  <div class="container">
+    <div class="seccion__cab">
+      <div>
+        <span class="eyebrow">Contacto</span>
+        <h2>Escríbenos y te contestamos con una cerveza en la mano</h2>
+      </div>
+    </div>
+    <div class="contacto">
+      <form class="form" onsubmit="event.preventDefault(); this.reset(); alert('Gracias. Esto es un prototipo: el formulario aún no envía nada.');">
+        <div class="form__fila">
+          <div class="campo"><label for="n">Nombre</label><input id="n" type="text" placeholder="Tu nombre" required></div>
+          <div class="campo"><label for="e">Correo</label><input id="e" type="email" placeholder="tu@correo.gal" required></div>
+        </div>
+        <div class="campo">
+          <label for="m">Motivo</label>
+          <select id="m">
+            <option>Quiero hacerme socio/a</option>
+            <option>Quiero venir a una cata como invitado/a</option>
+            <option>Propuesta de colaboración</option>
+            <option>Otra cosa</option>
+          </select>
+        </div>
+        <div class="campo"><label for="t">Mensaje</label><textarea id="t" placeholder="Cuéntanos…"></textarea></div>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+          <button class="btn btn--tinta" type="submit">Enviar mensaje</button>
+          <span class="form__nota">Tus datos solo se usan para responderte.</span>
+        </div>
+      </form>
+
+      <div class="info-contacto">
+        <div class="info-item">
+          <div class="info-item__ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <div><b>Local y sede</b><p>Rúa Heraclio Botana, 6 · 36201 Vigo<br><a href="https://maps.app.goo.gl/V4no9Az53M1CSYmf8" target="_blank" rel="noopener" style="color:var(--cobre);font-weight:600">Ver en Google Maps →</a></p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          </div>
+          <div><b>Correo</b><p>hola@cervia.gal</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div><b>Horario de socios</b><p>Jueves y viernes, 19:00 – 22:00<br>Sábados de cata, 19:00</p></div>
+        </div>
+        <div class="info-item">
+          <div class="info-item__ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </div>
+          <div><b>Redes</b><p>@cervia.vigo · Instagram y Mastodon</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PIE ===================== -->
+<footer class="pie">
+  <div class="container">
+    <div class="pie__grid">
+      <div>
+        <a class="marca" href="#inicio">
+          <span class="marca__icono">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M7 8h8v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8Z"/>
+              <path d="M15 10h1.8a2.2 2.2 0 0 1 0 4.4H15"/>
+            </svg>
+          </span>
+          <span class="marca__txt"><strong>CERVIA</strong><small>Asociación Cervexeira Viguesa</small></span>
+        </a>
+        <p class="pie__desc">Cerveza artesana, cultura cervecera y una asociación que lleva la ría en el vaso. Vigo, desde 2019.</p>
+        <p style="font-size:.78rem;color:rgba(255,253,248,.5);margin-top:.8rem">Rúa Heraclio Botana, 6 · 36201 Vigo<br><a href="https://maps.app.goo.gl/V4no9Az53M1CSYmf8" target="_blank" rel="noopener" style="color:var(--ambar)">Ver en Google Maps →</a></p>
+      </div>
+      <div>
+        <h4>Asociación</h4>
+        <div class="pie__links">
+          <a href="#asociacion">Quiénes somos</a>
+          <a href="#asociate">Hazte socio</a>
+          <a href="#sala">El local</a>
+          <a href="#noticias">Noticias</a>
+        </div>
+      </div>
+      <div>
+        <h4>Actividades</h4>
+        <div class="pie__links">
+          <a href="#catas">Catas</a>
+          <a href="#votaciones">Votaciones</a>
+          <a href="#sala">Grifos y botellas</a>
+          <a href="socios.html">Área de socios</a>
+        </div>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <div class="pie__links">
+          <a href="#">Aviso legal</a>
+          <a href="#">Privacidad</a>
+          <a href="#">Cookies</a>
+          <a href="mailto:hola@cervia.gal">hola@cervia.gal</a>
+        </div>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© 2026 CERVIA · Asociación Cervexeira Viguesa · Vigo</span>
+      <span>Prototipo de demostración · GL / ES / EN próximamente</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const cab = document.getElementById('cabecera');
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+
+  addEventListener('scroll', () => {
+    cab.classList.toggle('pegada', scrollY > 8);
+  }, { passive: true });
+
+  burger.addEventListener('click', () => {
+    const abierto = nav.classList.toggle('abierto');
+    burger.setAttribute('aria-expanded', String(abierto));
+  });
+
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('abierto');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

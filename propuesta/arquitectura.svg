@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="600" viewBox="0 0 1040 600" role="img" aria-label="Arquitectura propuesta: web pública, PWA y app Android sobre una API única y PostgreSQL">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b9622b"/>
+    </marker>
+    <style>
+      .fondo { fill: #fbf7ef; }
+      .tarjeta { fill: #fffdf8; stroke: #e2d6c4; stroke-width: 1.2; }
+      .oscura { fill: #171210; }
+      .t { font-family: "Segoe UI", Arial, sans-serif; fill: #171210; }
+      .tg { font-family: "Segoe UI", Arial, sans-serif; fill: #6f645b; }
+      .tc { font-family: "Segoe UI", Arial, sans-serif; fill: #fffdf8; }
+      .tcg { font-family: "Segoe UI", Arial, sans-serif; fill: rgba(255,253,248,.55); }
+      .ta { font-family: "Segoe UI", Arial, sans-serif; fill: #b9622b; }
+      .serif { font-family: Georgia, serif; fill: #171210; }
+      .linea { stroke: #b9622b; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="fondo" width="1040" height="600"/>
+
+  <!-- cabecera -->
+  <text x="48" y="46" class="ta" font-size="10.5" letter-spacing="2.2">ARQUITECTURA PROPUESTA</text>
+  <text x="48" y="80" class="serif" font-size="31">Una base, tres puertas de entrada</text>
+  <text x="48" y="104" class="tg" font-size="13">El área de socios se construye una vez y se sirve en web, PWA y app Android. El inventario y los consumos comparten la misma lógica.</text>
+
+  <!-- banda monorepo -->
+  <rect x="40" y="128" width="960" height="120" rx="16" fill="none" stroke="#d8c8b2" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="64" y="149" class="ta" font-size="9.5" letter-spacing="1.6">MONOREPO · TYPESCRIPT · PAQUETES COMPARTIDOS</text>
+
+  <!-- clientes -->
+  <rect x="64" y="160" width="272" height="70" rx="12" class="tarjeta"/>
+  <text x="82" y="186" class="t" font-size="14.5" font-weight="600">Web pública</text>
+  <text x="82" y="205" class="tg" font-size="11.5">Next.js · SSR y SEO · mobile-first</text>
+
+  <rect x="360" y="160" width="272" height="70" rx="12" class="tarjeta"/>
+  <text x="378" y="186" class="t" font-size="14.5" font-weight="600">Área de socios · PWA</text>
+  <text x="378" y="205" class="tg" font-size="11.5">Next.js · instalable · modo offline</text>
+
+  <rect x="656" y="160" width="320" height="70" rx="12" fill="#171210"/>
+  <text x="674" y="186" class="tc" font-size="14.5" font-weight="600">App Android</text>
+  <text x="674" y="205" class="tcg" font-size="11.5">Expo (React Native) · Google Play · QR y push</text>
+
+  <!-- flechas a API -->
+  <path d="M200 230 L200 278" class="linea" marker-end="url(#flecha)"/>
+  <path d="M496 230 L496 278" class="linea" marker-end="url(#flecha)"/>
+  <path d="M816 230 L816 278" class="linea" marker-end="url(#flecha)"/>
+
+  <!-- API -->
+  <rect x="120" y="284" width="800" height="74" rx="14" fill="#221a15" stroke="#3d2f27"/>
+  <rect x="120" y="284" width="7" height="74" rx="3.5" fill="#e3a128"/>
+  <text x="148" y="312" class="tc" font-size="15" font-weight="600">API · autenticación y reglas de negocio</text>
+  <text x="148" y="333" class="tcg" font-size="11.5">Next.js Route Handlers / tRPC · JWT + refresh · roles (socio, barra, junta) · auditoría</text>
+  <text x="890" y="318" text-anchor="end" class="ta" font-size="9.5" letter-spacing="1.4">UNA SOLA FUENTE</text>
+
+  <!-- flechas a servicios -->
+  <path d="M260 358 L260 420" class="linea" marker-end="url(#flecha)"/>
+  <path d="M520 358 L520 420" class="linea" marker-end="url(#flecha)"/>
+  <path d="M780 358 L780 420" class="linea" marker-end="url(#flecha)"/>
+
+  <!-- servicios -->
+  <rect x="120" y="426" width="280" height="84" rx="12" class="tarjeta"/>
+  <text x="138" y="452" class="t" font-size="14" font-weight="600">PostgreSQL</text>
+  <text x="138" y="471" class="tg" font-size="11.5">Socios, catas, turnos, movimientos, monedero</text>
+  <text x="138" y="492" class="tg" font-size="11.5">En el VPS o Raspberry Pi</text>
+
+  <rect x="420" y="426" width="280" height="84" rx="12" class="tarjeta"/>
+  <text x="438" y="452" class="t" font-size="14" font-weight="600">Almacenamiento</text>
+  <text x="438" y="471" class="tg" font-size="11.5">Fotos, actas, recetas y PDFs</text>
+  <text x="438" y="492" class="tg" font-size="11.5">Disco del servidor / MinIO</text>
+
+  <rect x="720" y="426" width="280" height="84" rx="12" class="tarjeta"/>
+  <text x="738" y="452" class="t" font-size="14" font-weight="600">Servicios externos</text>
+  <text x="738" y="471" class="tg" font-size="11.5">SMTP / Brevo free · FCM Push</text>
+  <text x="738" y="492" class="tg" font-size="11.5">Google Play · 25 USD una vez</text>
+
+  <!-- nota -->
+  <rect x="120" y="542" width="880" height="34" rx="8" fill="rgba(227,161,40,.14)"/>
+  <text x="138" y="564" class="t" font-size="11.5">Todo corre en un VPS o Raspberry Pi con Docker, sin licencias. El stock se calcula desde los movimientos.</text>
+</svg>

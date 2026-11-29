@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERVIA · vista móvil del prototipo</title>
+<style>
+  :root {
+    --tinta: #171210;
+    --papel: #f6f0e4;
+    --ambar: #e3a128;
+    --gris: #6f645b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 3rem 1.5rem 4rem;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--papel);
+    background:
+      radial-gradient(60% 45% at 75% 8%, rgba(227, 161, 40, .18), transparent 60%),
+      radial-gradient(50% 40% at 10% 95%, rgba(185, 98, 43, .22), transparent 60%),
+      #171210;
+  }
+  header { max-width: 1160px; margin: 0 auto 2.5rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ambar);
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+  h1 {
+    font-family: Georgia, serif; font-weight: 400; letter-spacing: -.03em;
+    font-size: clamp(1.9rem, 4vw, 2.9rem); margin: .7rem 0 .6rem;
+  }
+  header p { margin: 0; max-width: 62ch; color: rgba(246, 240, 228, .6); font-size: .92rem; }
+  .rejilla {
+    display: flex; flex-wrap: wrap; gap: 2.2rem; justify-content: center;
+    max-width: 1200px; margin: 0 auto; align-items: flex-start;
+  }
+  figure { margin: 0; display: grid; gap: .9rem; justify-items: center; }
+  figcaption { text-align: center; font-size: .78rem; color: rgba(246, 240, 228, .55); }
+  figcaption b { display: block; color: var(--papel); font-size: .86rem; margin-bottom: .1rem; }
+  .movil {
+    width: 370px; height: 780px; padding: 9px;
+    border-radius: 44px; background: #0b0908;
+    border: 1px solid rgba(255, 253, 248, .14);
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .05);
+    position: relative;
+  }
+  .movil iframe {
+    width: 100%; height: 100%; border: 0; border-radius: 36px; background: var(--papel);
+    display: block;
+  }
+  .aviso {
+    max-width: 1160px; margin: 2.8rem auto 0; padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 253, 248, .12);
+    font-size: .76rem; color: rgba(246, 240, 228, .42);
+    display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; justify-content: space-between;
+  }
+  a { color: var(--ambar); }
+  @media (max-width: 820px) {
+    body { padding: 2rem 1rem 3rem; }
+    .movil { width: min(370px, 92vw); }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">CERVIA · prototipo</span>
+    <h1>Así se ve en un móvil</h1>
+    <p>La misma base, tres experiencias: web pública para visitantes, área de socios instalable como PWA y el concepto de la app Android en modo barra, pensada para una mano y con conexión intermitente.</p>
+  </header>
+
+  <div class="rejilla">
+    <figure>
+      <div class="movil"><iframe src="index.html" title="Web pública en móvil" loading="lazy"></iframe></div>
+      <figcaption><b>Web pública</b>Visitantes · responsive</figcaption>
+    </figure>
+
+    <figure>
+      <div class="movil"><iframe src="socios.html?demo=1" title="Área de socios en móvil" loading="lazy"></iframe></div>
+      <figcaption><b>Área de socios · PWA</b>Resumen, agenda y barra</figcaption>
+    </figure>
+
+    <figure>
+      <div class="movil"><iframe src="app-android.html" title="App Android en modo barra" loading="lazy"></iframe></div>
+      <figcaption><b>App Android · modo barra</b>QR, grifos y cobro offline</figcaption>
+    </figure>
+  </div>
+
+  <div class="aviso">
+    <span>Prototipo de demostración · datos inventados · sin backend</span>
+    <span><a href="index.html">Web pública</a> · <a href="socios.html?demo=1">Socios</a> · <a href="socios.html?demo=1&vista=inventario">Inventario en móvil</a></span>
+  </div>
+</body>
+</html>
