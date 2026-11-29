@@ -2,6 +2,7 @@
 
 ### [2026-11]
 
+- **2026-11-29** · Pantallas web de catas, turnos y stock con datos de demo, navegación y acciones locales; capa `apps/web/src/lib/data.ts` lista para Supabase.
 - **2026-11-29** · Esqueleto del monorepo: `apps/web` (Next.js 16 + React 19), `apps/app` (Expo 58 + React Native), `packages/core` (tipos, dinero, reparto, Zod, Vitest) y `packages/ui` (tokens). Login Supabase en web/app.
 - **2026-11-29** · Verificado: `npm run typecheck`, `npm run lint`, `npm test` (8 tests), `npm run web:build` y `npx expo export --platform android`.
 - **2026-11-29** · Supabase validado localmente con PostgreSQL 16: migración, seed, RLS de anon/socio/barra/junta, RPC de consumo, botella compartida, stock, votos, turnos, catas y privacidad de costes (`scripts/test-supabase.ps1`).

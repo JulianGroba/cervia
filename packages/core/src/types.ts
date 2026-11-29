@@ -56,6 +56,7 @@ export interface Consumo {
 export interface Turno {
   fecha: string;
   socioId: string | null;
+  socioNombre?: string | null;
   fijo: boolean;
   abierto: boolean;
   abiertoEn: string | null;
@@ -91,4 +92,6 @@ export interface Cata {
   precioSocio: number;
   precioInvitado: number;
   estado: "abierta" | "cerrada";
+  apuntados?: number;
+  apuntada?: boolean;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase/client";
 
@@ -81,6 +82,11 @@ export function LoginForm() {
       </button>
       <p className="panel__nota">
         Acceso solo para socios. Si no tienes cuenta, pide la invitación a la junta.
+      </p>
+      <p className="panel__nota">
+        <Link className="link" href="/socios/panel">
+          Ver el área de socios en modo demo →
+        </Link>
       </p>
     </form>
   );

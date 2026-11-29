@@ -27,6 +27,9 @@ export default function HomePage() {
           >
             Ver demo
           </a>
+          <Link className="btn btn--fantasma" href="/socios/panel">
+            Ver área demo
+          </Link>
         </div>
         <p className="nota">
           Si Supabase no está configurado, el login mostrará un aviso. Copia `.env.example` a

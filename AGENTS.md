@@ -16,6 +16,7 @@ Objetivo: web pública + área de socios/PWA + app Android para gestionar catas,
 - La persistencia real **no está conectada**. El esquema Supabase está **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto Supabase real.
 - El monorepo de producción está **esqueletado**: `apps/web` (Next.js), `apps/app` (Expo), `packages/core` y `packages/ui`. Typecheck, lint, tests y build web pasan; la app exporta bundle Android.
 - El login de web y app ya usa Supabase Auth. Las pantallas de catas, turnos, barra, stock y votos están pendientes de conectar.
+- La web ya tiene pantallas de **catas, turnos y stock** con datos de demo y una capa `apps/web/src/lib/data.ts` preparada para sustituirse por consultas a Supabase.
 
 ## Stack objetivo
 

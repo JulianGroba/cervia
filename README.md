@@ -51,7 +51,8 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 - Monorepo de producción: **esqueleto creado** (`apps/web`, `apps/app`, `packages/core`, `packages/ui`).
 - `npm run typecheck`, `npm run lint`, `npm test` y `npm run web:build` pasan; la app exporta el bundle Android.
 - Login web y app conectado a Supabase; catas, turnos, stock y barra quedan por conectar.
-- Siguiente: conectar las pantallas a las tablas/RPC y desplegar la web en Cloudflare Pages.
+- **Pantallas web de catas, turnos y stock** con datos de demo y navegación completa. La app Android sigue con el login de esqueleto.
+- Siguiente: conectar las pantallas a las tablas/RPC y portar las mismas pantallas a Expo.
 
 ## Monorepo
 
@@ -76,6 +77,18 @@ npm run test:supabase    # validación SQL con Docker
 ```
 
 La web y la app muestran el login de Supabase si existen `NEXT_PUBLIC_*` / `EXPO_PUBLIC_*`. Sin claves, enseñan un aviso y no fallan.
+
+## Pantallas de la web nueva
+
+Datos de demo, navegación y acciones locales (apuntarse, cargar stock, filtrar). La capa de datos está aislada en `apps/web/src/lib/data.ts` para sustituirla por Supabase sin tocar la UI.
+
+![Resumen del área de socios](propuesta/web-panel.png)
+![Catas](propuesta/web-catas.png)
+![Turnos de barra](propuesta/web-turnos.png)
+![Stock de cervezas](propuesta/web-stock.png)
+![Catas en móvil](propuesta/web-movil.png)
+
+La app Android reutilizará la misma lógica; por ahora mantiene el login de esqueleto.
 
 ## Documentación y reglas
 
