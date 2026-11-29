@@ -36,13 +36,15 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Arquitectura objetivo: web/PWA + app + Supabase |
 | [`docs/SUPABASE.md`](docs/SUPABASE.md) | Persistencia, RLS, límites, backups y puesta en marcha |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Historial de cambios |
+| [`supabase/`](supabase/) | Migración, seed y smoke test de la persistencia |
+| [`scripts/test-supabase.ps1`](scripts/test-supabase.ps1) | Validación local de Supabase con Docker |
 
 ## Estado
 
 - Web pública, área de socios, app Android y demo: **prototipadas**.
 - GitHub Pages: **publicado** desde la rama `prototipo`.
-- Persistencia real: **no conectada**. Hay un borrador local de Supabase, sin commit y pendiente de validar RLS/RPC.
-- Siguiente: validar Supabase y montar el monorepo `apps/` + `packages/`.
+- Persistencia real: **no conectada**. El esquema Supabase está **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto real.
+- Siguiente: probar Supabase real y montar el monorepo `apps/` + `packages/`.
 
 ## Documentación y reglas
 

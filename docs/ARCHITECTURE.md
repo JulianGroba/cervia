@@ -65,7 +65,7 @@ cervia/
 - **Contenido**: `documentos`.
 - **Ajustes**: `ajustes` (recargo, descuento, saldo negativo).
 
-Borrador SQL local en `supabase/migrations/` (sin commit todavía). No ejecutar en producción hasta validar RLS y RPC.
+Esquema SQL en `supabase/migrations/` validado localmente con PostgreSQL 16 (RLS y RPC vía `scripts/test-supabase.ps1`). Falta probarlo contra un proyecto Supabase real y conectarlo a la web/app.
 
 ## Flujos críticos
 

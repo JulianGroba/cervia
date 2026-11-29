@@ -13,7 +13,7 @@ Objetivo: web pública + área de socios/PWA + app Android para gestionar catas,
 - Web pública, área de socios y app Android están **prototipadas** en `prototipo/`.
 - `demo.html` es una demo autocontenida generada desde el prototipo.
 - GitHub Pages publica la rama `prototipo`.
-- La persistencia real **no está conectada**. Hay un borrador local de Supabase en `supabase/`, sin commit y sin validación end-to-end.
+- La persistencia real **no está conectada**. El esquema Supabase está **validado localmente** (PostgreSQL 16, RLS y RPC) y commiteado; falta probarlo en un proyecto Supabase real.
 - No hay monorepo de producción todavía. `apps/`, `packages/` y `supabase/` son el objetivo.
 
 ## Stack objetivo
@@ -43,6 +43,7 @@ Flujo: `feat/...` o `fix/...` desde `dev` → PR a `dev` → verificar → `dev`
 ```bash
 node --check prototipo/assets/app.js
 node scripts/build-demo.js
+pwsh scripts/test-supabase.ps1
 python -m http.server 8765 --directory prototipo
 ```
 

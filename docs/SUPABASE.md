@@ -2,7 +2,7 @@
 
 Persistencia objetivo: **PostgreSQL + Auth + Storage + RLS + RPC** en Supabase, con la web/PWA en Cloudflare Pages y la app Android en Expo.
 
-> **Estado:** borrador local en `supabase/` (migración + seed). **No está commiteado, no está conectado a la web y no está validado end-to-end.** No ejecutar en producción hasta completar la matriz RLS y el smoke test de RPC.
+> **Estado:** esquema **validado localmente** contra PostgreSQL 16 con un stub de `auth`/`storage`: migración, seed, RLS (anon/socio/barra/junta) y RPC pasan el smoke test. **No está conectado a la web ni probado aún contra un proyecto Supabase real.**
 
 ## 1. Crear el proyecto
 
@@ -29,6 +29,26 @@ supabase db push
 - Migración: `supabase/migrations/20261129000100_init.sql` (borrador local).
 - Seed opcional: `supabase/seed.sql` (datos ficticios).
 - No editar una migración ya aplicada en producción: crear otra.
+
+### Validación local
+
+Con Docker (PostgreSQL 16) y un stub de `auth`/`storage`:
+
+```bash
+pwsh scripts/test-supabase.ps1
+```
+
+El script aplica `supabase/test/stub-local.sql`, la migración, el seed y `supabase/test/smoke.sql`. Cubre:
+
+- privilegios de tabla y función;
+- RLS de `anon`, `socio`, `barra` y `junta`;
+- consumo de grifo con descuento/recargo;
+- botella compartida y reparto;
+- stock (carga, ajuste, alta);
+- votos, turnos y catas;
+- privacidad de costes (`stock_existencias` sin coste y `stock_barra()` protegido).
+
+Pasó en local. Falta repetirlo contra un proyecto Supabase real (auth/JWT/Storage reales) antes de producción.
 
 ## 3. Auth y roles
 
@@ -192,6 +212,8 @@ await supabase.rpc("registrar_consumo_grifo", {
 
 ## 11. Checklist de puesta en marcha
 
+- [x] Esquema, seed, RLS y RPC validados en PostgreSQL 16 local (`scripts/test-supabase.ps1`).
+- [ ] Repetir RLS/RPC en un proyecto Supabase real (auth/JWT/Storage reales).
 - [ ] Proyecto EU creado (DEV y PROD).
 - [ ] Migración aplicada y versionada.
 - [ ] Seed de demo cargado solo en DEV.
