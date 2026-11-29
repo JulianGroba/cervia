@@ -1,6 +1,28 @@
-# CERVIA · web + app Android
+# CERVIA · web + PWA + app Android
+
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Expo 58](https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white)](https://expo.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Propuesta y prototipo para la **Asociación Cervexeira Viguesa**: un local de cata con barra en el centro de Vigo, sin elaboración propia.
+
+![CERVIA · resumen, catas, turnos y stock](propuesta/web-demo.gif)
+
+*Resumen, catas, turnos y stock de la web nueva, con datos de demo.*
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Web / PWA | Next.js 16, React 19, TypeScript |
+| App Android | Expo 58, React Native 0.88, TypeScript |
+| Backend | Supabase: PostgreSQL, Auth, Storage, RLS y RPC |
+| Monorepo | npm workspaces (`apps/*`, `packages/*`) |
+| Web real | Cloudflare Pages (objetivo) |
+| Demo | GitHub Pages (rama `prototipo`) |
 
 ## Publicación
 
@@ -14,11 +36,15 @@ Propuesta y prototipo para la **Asociación Cervexeira Viguesa**: un local de ca
 
 GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay persistencia real** (login, stock y votos se reinician). Para datos compartidos hace falta la API + PostgreSQL (Supabase, Raspberry Pi o VPS).
 
+> Tarjeta social del repositorio: subir [`propuesta/social-preview.png`](propuesta/social-preview.png) en **Settings → Social preview** (1280×640).
+
 ## Qué hay aquí
 
 | Ruta | Contenido |
 |---|---|
 | [`demo.html`](demo.html) | **Demo todo en uno**: web pública, área de socios y app Android en un solo archivo, sin servidor |
+| [`propuesta/web-demo.gif`](propuesta/web-demo.gif) | GIF de portada: resumen, catas, turnos y stock |
+| [`propuesta/social-preview.png`](propuesta/social-preview.png) | Imagen 1280×640 para la tarjeta social del repositorio |
 | [`PROPUESTA.md`](PROPUESTA.md) | Propuesta completa: alcance, app Android, arquitectura, datos, RGPD, fases y coste real |
 | [`propuesta/arquitectura.png`](propuesta/arquitectura.png) | Esquema de arquitectura (web + PWA + app sobre una API) |
 | [`prototipo/movil.html`](prototipo/movil.html) | Vista comparada en tres móviles |
@@ -30,7 +56,10 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`prototipo/index.html`](prototipo/index.html) | Web pública |
 | [`prototipo/socios.html`](prototipo/socios.html) | Área de socios: agenda, turnos, votaciones, barra, stock, documentos y socios |
 | [`scripts/generar-iconos.py`](scripts/generar-iconos.py) | Genera los iconos PNG de la PWA |
+| [`scripts/build-readme-gif.py`](scripts/build-readme-gif.py) | Regenera el GIF de portada desde las capturas |
+| [`scripts/build-social-preview.py`](scripts/build-social-preview.py) | Regenera la imagen de tarjeta social (1280×640) |
 | [`scripts/build-demo.js`](scripts/build-demo.js) | Regenera `demo.html` desde el prototipo |
+| [`LICENSE`](LICENSE) | Licencia MIT |
 | [`ENGINEERING_STANDARD.md`](ENGINEERING_STANDARD.md) | Estándar normativo adaptado: seguridad, RLS, límites, verificación y ramas |
 | [`AGENTS.md`](AGENTS.md) | Fuente de verdad funcional y reglas para agentes |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Arquitectura objetivo: web/PWA + app + Supabase |
@@ -183,3 +212,9 @@ La fecha de la demo es el **viernes 4 de diciembre de 2026**.
 - Instalar la web como PWA (menú del navegador → “Añadir a pantalla de inicio”).
 
 > Todos los datos son ficticios. No hay backend: el estado vive en memoria y se reinicia al recargar.
+
+## Licencia
+
+MIT © 2026 Julian Groba. Ver [`LICENSE`](LICENSE).
+
+La licencia cubre el código y la documentación. Los datos reales de socios y económicos no forman parte del repositorio.
