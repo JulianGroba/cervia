@@ -17,7 +17,7 @@ Objetivo: web pública + área de socios/PWA + app Android para gestionar catas,
 - El monorepo de producción está **esqueletado**: `apps/web` (Next.js), `apps/app` (Expo), `packages/core` y `packages/ui`. Typecheck, lint, tests y build web pasan; la app exporta bundle Android.
 - El login de web y app ya usa Supabase Auth. Las pantallas de catas, turnos, barra, stock y votos están pendientes de conectar.
 - La web ya tiene pantallas de **catas, turnos y stock** con datos de demo y una capa `apps/web/src/lib/data.ts` preparada para sustituirse por consultas a Supabase.
-- **Rama `feat/app-simple`** (demostración, sin mergear): la app Expo se sustituye por un prototipo simple de barra (abrir → anotar desde 4 grifos o botella/cata a mano → el socio acepta en «Mi cuenta» → se descuenta de su saldo), con precios configurables, sin login ni Supabase y con persistencia local (`AsyncStorage`). Ver `SIMPLE.md`.
+- **Rama `feat/app-simple`** (demostración, sin mergear): la app Expo se sustituye por un prototipo simple de barra (abrir → anotar desde 4 grifos o botella/cata a mano → el socio acepta en «Mi cuenta» → se descuenta de su saldo), con precios configurables, sin login ni Supabase y con persistencia local (`AsyncStorage`). Las catas como eventos irán aparte, como turnos o stock; el botón «Cata» de la barra es una consumición de mostrador de la demo. Ver `SIMPLE.md`.
 
 ## Stack objetivo
 

@@ -2,6 +2,7 @@
 
 ### [2026-12]
 
+- **2026-12-27** · Aclarado alcance de la rama simple: las catas como eventos irán aparte, como turnos o stock; el botón «Cata» de la barra queda como consumición de mostrador de la demo.
 - **2026-12-27** · Rama `feat/app-simple` v2: saldo por socio y «Mi cuenta» para verlo y aceptar consumos; lo anotado por quien abre queda pendiente hasta que el socio lo acepta y entonces se descuenta del saldo; precios configurables de caña/pinta de los 4 grifos y precio a mano para botella/cata; precios por defecto editables; persistencia de sesión, saldos y precios en `cervia.barra.v2`; capturas nuevas y `SIMPLE.md` actualizado.
 - **2026-12-27** · Rama `feat/app-simple`: app Expo reducida a la barra (abrir → anotar consumos por socio → cobrar), con −50 % para quien abre, cuenta por socio, cobro, deshacer, cierre y resumen. Sin login ni Supabase; persistencia local con AsyncStorage; versión web de la app para enseñarla, capturas y `SIMPLE.md`. `main` intacta en `551863c`.
 

@@ -25,7 +25,7 @@ La confirmación de cierre está en [`propuesta/barra-cerrar.png`](propuesta/bar
 1. **Abrir barra** — eliges quién abre (por defecto Bea). Quien abre tiene **−50 %** en sus propias consumiciones.
 2. **El que abre anota** — toca a un socio y elige:
    - **4 grifos**, cada uno con su precio de **caña** y **pinta**.
-   - **Botella** o **Cata**, escribiendo el precio a mano en ese momento (viene con un precio por defecto que se puede cambiar).
+   - **Botella** o **Cata**, escribiendo el precio a mano en ese momento (viene con un precio por defecto que se puede cambiar). Aquí «Cata» es una consumición de mostrador para la demo; las **catas como eventos** van aparte.
 3. **El socio acepta** — en la pestaña **«Mi cuenta»**, cada persona ve su saldo, lo que tiene pendiente de aceptar y lo que ya ha aceptado. Pulsa **«Aceptar y descontar X €»** y el importe se descuenta de su saldo.
 4. **Saldo por persona** — cada socio tiene su dinero en la cuenta (saldos ficticios para la demo). Lo aceptado va bajando el saldo; si se pasa, queda en negativo y se ve en rojo.
 5. **Precios configurables** — botón **Precios** en la cabecera: se editan la caña y la pinta de los 4 grifos y los precios por defecto de botella y cata. Los cambios solo afectan a lo que se anote después; lo ya anotado mantiene su precio.
@@ -82,7 +82,7 @@ Incluye:
 - Pendiente de aceptar / aceptado, con descuento automático del saldo y −50 % para quien abre.
 - Deshacer el último consumo sin aceptar, persistencia local y versión web para enseñarla.
 
-**No incluye** (a propósito en esta rama): login, Supabase, catas, turnos, stock, votaciones, recargas de saldo, invitados con +0,50 €, botellas compartidas ni pasarela de pago. El saldo negativo está permitido en la demo; la política real queda por decidir. La app Android de `main` sigue intacta en `551863c`.
+**No incluye** (a propósito en esta rama): login, Supabase, catas como eventos, turnos, stock, votaciones, recargas de saldo, invitados con +0,50 €, botellas compartidas ni pasarela de pago. Las **catas como eventos** (agenda, plazas, precio por cata) irán en su propia sección, como turnos o stock; el botón «Cata» de la barra es solo una consumición de mostrador con precio manual para la demo. El saldo negativo está permitido en la demo; la política real queda por decidir. La app Android de `main` sigue intacta en `551863c`.
 
 ## Código
 
