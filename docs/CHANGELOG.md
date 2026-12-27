@@ -1,5 +1,9 @@
 # Changelog
 
+### [2026-12]
+
+- **2026-12-27** · Rama `feat/app-simple`: app Expo reducida a la barra (abrir → anotar consumos por socio → cobrar), con −50 % para quien abre, cuenta por socio, cobro, deshacer, cierre y resumen. Sin login ni Supabase; persistencia local con AsyncStorage; versión web de la app para enseñarla, capturas y `SIMPLE.md`. `main` intacta en `551863c`.
+
 ### [2026-11]
 
 - **2026-11-29** · LICENSE MIT, GIF de portada con las capturas de la web, badges/stack en el README y descripción/topics del repositorio.

@@ -7,6 +7,8 @@
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> **Rama `feat/app-simple` · demostración.** La app Android se reduce a la barra: abrir, anotar consumos por socio y cobrar. Sin login ni Supabase. Ver **[SIMPLE.md](SIMPLE.md)** y las capturas.
+
 Web pública, PWA y app Android para la **Asociación Cervexeira Viguesa**: un local de cata con barra en el centro de Vigo, sin elaboración propia.
 
 ![CERVIA · resumen, catas, turnos y stock](propuesta/web-demo.gif)
@@ -42,6 +44,7 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 
 | Ruta | Contenido |
 |---|---|
+| [`SIMPLE.md`](SIMPLE.md) | **App simple de barra** (esta rama): flujo, capturas y cómo probarla |
 | [`demo.html`](demo.html) | **Demo todo en uno**: web pública, área de socios y app Android en un solo archivo, sin servidor |
 | [`propuesta/web-demo.gif`](propuesta/web-demo.gif) | GIF de portada: resumen, catas, turnos y stock |
 | [`propuesta/social-preview.png`](propuesta/social-preview.png) | Imagen 1280×640 para la tarjeta social del repositorio |
@@ -68,7 +71,7 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`supabase/`](supabase/) | Migración, seed y smoke test de la persistencia |
 | [`scripts/test-supabase.ps1`](scripts/test-supabase.ps1) | Validación local de Supabase con Docker |
 | [`apps/web`](apps/web) | Web Next.js 16 + React 19: login Supabase y pantallas demo de catas, turnos y stock |
-| [`apps/app`](apps/app) | App Android Expo 58 + React Native: esqueleto con login |
+| [`apps/app`](apps/app) | App Android Expo 58 + React Native: prototipo simple de barra (abrir → anotar → cobrar) |
 | [`packages/core`](packages/core) | Tipos, dinero, reparto, Zod y tests |
 | [`packages/ui`](packages/ui) | Tokens de diseño compartidos |
 
@@ -80,14 +83,15 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 - Monorepo de producción: **esqueleto creado** (`apps/web`, `apps/app`, `packages/core`, `packages/ui`).
 - `npm run typecheck`, `npm run lint`, `npm test` y `npm run web:build` pasan; la app exporta el bundle Android.
 - Login web y app conectado a Supabase; catas, turnos, stock y barra quedan por conectar.
-- **Pantallas web de catas, turnos y stock** con datos de demo y navegación completa. La app Android sigue con el login de esqueleto.
-- Siguiente: conectar las pantallas a las tablas/RPC y portar las mismas pantallas a Expo.
+- **Pantallas web de catas, turnos y stock** con datos de demo y navegación completa.
+- **Rama `feat/app-simple`**: la app Expo es un prototipo simple de barra (abrir → anotar consumos por socio → cobrar). Sin login ni Supabase. Ver [SIMPLE.md](SIMPLE.md).
+- Siguiente: validar el flujo simple con la asociación y conectarlo después a Supabase.
 
 ## Monorepo
 
 ```text
 apps/web     Next.js 16 + React 19 + Supabase
-apps/app     Expo 58 + React Native + Supabase
+apps/app     Expo 58 + React Native (barra simple en esta rama)
 packages/core  tipos, dinero, reparto, Zod
 packages/ui    tokens
 supabase/      migraciones, seed y smoke test
@@ -97,7 +101,10 @@ supabase/      migraciones, seed y smoke test
 npm install
 npm run web:dev          # web en localhost:3000
 npm run web:build        # build de producción
+npm run app:web          # app móvil en el navegador (Expo web)
 npm run app:start        # Expo
+npm run app:android      # Android conectado
+npm run app:export:web   # estático de la app en apps/app/dist
 npm run app:export       # bundle Android
 npm run typecheck
 npm run lint
@@ -105,7 +112,7 @@ npm test
 npm run test:supabase    # validación SQL con Docker
 ```
 
-La web y la app muestran el login de Supabase si existen `NEXT_PUBLIC_*` / `EXPO_PUBLIC_*`. Sin claves, enseñan un aviso y no fallan.
+La web muestra el login de Supabase si existen `NEXT_PUBLIC_*`. Sin claves, enseña un aviso y no falla. La app de esta rama no usa Supabase: es la barra simple con datos locales (ver [SIMPLE.md](SIMPLE.md)).
 
 ## Pantallas de la web nueva
 
