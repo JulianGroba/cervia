@@ -4,14 +4,14 @@ import { colors } from "@cervia/ui";
 
 export function ModalCerrar({
   visible,
-  pendiente,
-  cobrado,
+  porAceptar,
+  aceptado,
   onSeguir,
   onCerrar,
 }: {
   visible: boolean;
-  pendiente: number;
-  cobrado: number;
+  porAceptar: number;
+  aceptado: number;
   onSeguir: () => void;
   onCerrar: () => void;
 }) {
@@ -28,12 +28,17 @@ export function ModalCerrar({
           <Text style={estilos.etiqueta}>CERRAR BARRA</Text>
           <Text style={estilos.titulo}>¿Cerramos?</Text>
           <Text style={estilos.texto}>
-            {pendiente > 0
-              ? `Quedan ${formatMoney(pendiente)} por cobrar.`
-              : "Todo está cobrado."}
+            {porAceptar > 0
+              ? `Quedan ${formatMoney(porAceptar)} por aceptar.`
+              : "Todo está aceptado."}
           </Text>
-          {cobrado > 0 && (
-            <Text style={estilos.detalle}>Cobrado en esta barra: {formatMoney(cobrado)}</Text>
+          {porAceptar > 0 && (
+            <Text style={estilos.detalle}>
+              Lo pendiente sigue en la cuenta de cada socio para que lo acepten.
+            </Text>
+          )}
+          {aceptado > 0 && (
+            <Text style={estilos.detalle}>Aceptado en esta barra: {formatMoney(aceptado)}</Text>
           )}
           <View style={estilos.botones}>
             <Pressable
@@ -95,6 +100,7 @@ const estilos = StyleSheet.create({
   detalle: {
     color: colors.gris2,
     fontSize: 11.5,
+    lineHeight: 16,
     marginTop: 4,
   },
   botones: {

@@ -7,7 +7,7 @@
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Rama `feat/app-simple` · demostración.** La app Android se reduce a la barra: abrir, anotar consumos por socio y cobrar. Sin login ni Supabase. Ver **[SIMPLE.md](SIMPLE.md)** y las capturas.
+> **Rama `feat/app-simple` · demostración.** La app Android se reduce a la barra: abrir, anotar consumos por socio, que cada socio los acepte y descontarlos de su saldo. Precios configurables de los 4 grifos y precio a mano para botellas y catas. Sin login ni Supabase. Ver **[SIMPLE.md](SIMPLE.md)** y las capturas.
 
 Web pública, PWA y app Android para la **Asociación Cervexeira Viguesa**: un local de cata con barra en el centro de Vigo, sin elaboración propia.
 
@@ -44,7 +44,7 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 
 | Ruta | Contenido |
 |---|---|
-| [`SIMPLE.md`](SIMPLE.md) | **App simple de barra** (esta rama): flujo, capturas y cómo probarla |
+| [`SIMPLE.md`](SIMPLE.md) | **App simple de barra** (esta rama): saldo por socio, aceptación, precios configurables, capturas y cómo probarla |
 | [`demo.html`](demo.html) | **Demo todo en uno**: web pública, área de socios y app Android en un solo archivo, sin servidor |
 | [`propuesta/web-demo.gif`](propuesta/web-demo.gif) | GIF de portada: resumen, catas, turnos y stock |
 | [`propuesta/social-preview.png`](propuesta/social-preview.png) | Imagen 1280×640 para la tarjeta social del repositorio |
@@ -71,7 +71,7 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 | [`supabase/`](supabase/) | Migración, seed y smoke test de la persistencia |
 | [`scripts/test-supabase.ps1`](scripts/test-supabase.ps1) | Validación local de Supabase con Docker |
 | [`apps/web`](apps/web) | Web Next.js 16 + React 19: login Supabase y pantallas demo de catas, turnos y stock |
-| [`apps/app`](apps/app) | App Android Expo 58 + React Native: prototipo simple de barra (abrir → anotar → cobrar) |
+| [`apps/app`](apps/app) | App Android Expo 58 + React Native: prototipo simple de barra (abrir → anotar → aceptar → descontar del saldo) |
 | [`packages/core`](packages/core) | Tipos, dinero, reparto, Zod y tests |
 | [`packages/ui`](packages/ui) | Tokens de diseño compartidos |
 
@@ -84,7 +84,7 @@ GitHub Pages es estático: la web pública y la demo funcionan, pero **no hay pe
 - `npm run typecheck`, `npm run lint`, `npm test` y `npm run web:build` pasan; la app exporta el bundle Android.
 - Login web y app conectado a Supabase; catas, turnos, stock y barra quedan por conectar.
 - **Pantallas web de catas, turnos y stock** con datos de demo y navegación completa.
-- **Rama `feat/app-simple`**: la app Expo es un prototipo simple de barra (abrir → anotar consumos por socio → cobrar). Sin login ni Supabase. Ver [SIMPLE.md](SIMPLE.md).
+- **Rama `feat/app-simple`**: la app Expo es un prototipo simple de barra (abrir → anotar consumos → el socio acepta → se descuenta de su saldo). Precios configurables de 4 grifos (caña/pinta) y precio a mano para botella/cata. Sin login ni Supabase. Ver [SIMPLE.md](SIMPLE.md).
 - Siguiente: validar el flujo simple con la asociación y conectarlo después a Supabase.
 
 ## Monorepo

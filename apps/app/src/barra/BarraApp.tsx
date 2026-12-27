@@ -13,14 +13,17 @@ import { formatMoney } from "@cervia/core";
 import { colors } from "@cervia/ui";
 import { Avatar } from "./Avatar";
 import { HojaSocio } from "./HojaSocio";
+import { MiCuenta } from "./MiCuenta";
 import { ModalCerrar } from "./ModalCerrar";
+import { ModalPrecios } from "./ModalPrecios";
 import {
   SOCIOS,
   abrirSesion,
+  aceptarConsumos,
   anotarConsumo,
   cerrarSesion,
-  cobrarSocio,
-  crearSesionDemo,
+  crearEstadoDemo,
+  crearPreciosDefecto,
   crearSesionVacia,
   deshacerUltimo,
   esApertura,
@@ -28,31 +31,52 @@ import {
   nombreSocio,
   resumenSesion,
   resumenSocio,
+  saldosIniciales,
   type Bebida,
+  type EstadoBarra,
+  type PreciosBarra,
+  type Saldos,
   type SesionBarra,
 } from "./model";
-import { cargarSesion, guardarSesion } from "./storage";
+import { cargarEstado, guardarEstado } from "./storage";
 
 const SERIF = Platform.select({ ios: "Georgia", android: "serif", default: "Georgia" });
+
+type Vista = "barra" | "cuenta";
 
 function leerConsulta(): {
   demo: boolean;
   socio: string | null;
   cerrar: boolean;
   resumen: boolean;
+  cuenta: boolean;
+  precios: boolean;
+  manual: string | null;
 } {
   if (Platform.OS !== "web" || typeof window === "undefined") {
-    return { demo: false, socio: null, cerrar: false, resumen: false };
+    return {
+      demo: false,
+      socio: null,
+      cerrar: false,
+      resumen: false,
+      cuenta: false,
+      precios: false,
+      manual: null,
+    };
   }
 
   const params = new URLSearchParams(window.location.search);
   const demoParam = params.get("demo");
   const vista = params.get("vista");
+
   return {
     demo: demoParam === "1" || demoParam === "",
     socio: params.get("socio"),
     cerrar: vista === "cerrar",
     resumen: vista === "resumen",
+    cuenta: vista === "cuenta",
+    precios: vista === "precios",
+    manual: params.get("manual"),
   };
 }
 
@@ -61,27 +85,54 @@ export function BarraApp() {
   const [consulta] = useState(leerConsulta);
   const esDemo = consulta.demo;
 
+  const [inicial] = useState<EstadoBarra | null>(() =>
+    esDemo ? crearEstadoDemo() : null
+  );
+
   const [sesion, setSesion] = useState<SesionBarra>(() => {
-    if (!esDemo) return crearSesionVacia();
-    const demo = crearSesionDemo();
-    return consulta.resumen ? cerrarSesion(demo) : demo;
+    if (!inicial) return crearSesionVacia();
+    return consulta.resumen ? cerrarSesion(inicial.sesion) : inicial.sesion;
+  });
+  const [saldos, setSaldos] = useState<Saldos>(() =>
+    inicial ? inicial.saldos : saldosIniciales()
+  );
+  const [precios, setPrecios] = useState<PreciosBarra>(() =>
+    inicial ? inicial.precios : crearPreciosDefecto()
+  );
+
+  const [vista, setVista] = useState<Vista>(() => (consulta.cuenta ? "cuenta" : "barra"));
+  const [miSocioId, setMiSocioId] = useState<string | null>(() => {
+    const inicialSocio = consulta.socio;
+    return consulta.cuenta &&
+      inicialSocio &&
+      SOCIOS.some((s) => s.id === inicialSocio)
+      ? inicialSocio
+      : null;
   });
   const [socioAbiertoId, setSocioAbiertoId] = useState<string | null>(() => {
-    if (!esDemo || consulta.resumen) return null;
-    const inicial = consulta.socio;
-    return inicial && SOCIOS.some((s) => s.id === inicial) ? inicial : null;
+    if (!esDemo || consulta.resumen || consulta.cuenta) return null;
+    const inicialSocio = consulta.socio;
+    return inicialSocio && SOCIOS.some((s) => s.id === inicialSocio)
+      ? inicialSocio
+      : null;
   });
   const [openerId, setOpenerId] = useState("bea");
   const [cargada, setCargada] = useState(esDemo);
   const [cerrando, setCerrando] = useState(esDemo && consulta.cerrar);
+  const [preciosAbiertos, setPreciosAbiertos] = useState(esDemo && consulta.precios);
+  const [avisoCuenta, setAvisoCuenta] = useState<string | null>(null);
 
   useEffect(() => {
     if (esDemo) return;
 
     let activo = true;
-    cargarSesion().then((guardada) => {
+    cargarEstado().then((estado) => {
       if (!activo) return;
-      if (guardada) setSesion(guardada);
+      if (estado) {
+        setSesion(estado.sesion);
+        setSaldos(estado.saldos);
+        setPrecios(estado.precios);
+      }
       setCargada(true);
     });
 
@@ -92,10 +143,17 @@ export function BarraApp() {
 
   useEffect(() => {
     if (!cargada || esDemo) return;
-    void guardarSesion(sesion);
-  }, [sesion, cargada, esDemo]);
+    void guardarEstado({ sesion, saldos, precios });
+  }, [sesion, saldos, precios, cargada, esDemo]);
 
   const resumen = useMemo(() => resumenSesion(sesion), [sesion]);
+
+  const socioAbierto = socioAbiertoId
+    ? SOCIOS.find((s) => s.id === socioAbiertoId) ?? null
+    : null;
+  const pendientesSocios = SOCIOS.filter(
+    (s) => resumenSocio(sesion, saldos, s.id).porAceptar > 0
+  ).length;
 
   function abrir() {
     const socio = SOCIOS.find((s) => s.id === openerId) ?? SOCIOS[0];
@@ -103,6 +161,8 @@ export function BarraApp() {
     setSesion(abrirSesion(socio.id));
     setSocioAbiertoId(null);
     setCerrando(false);
+    setVista("barra");
+    setAvisoCuenta(null);
   }
 
   function anotar(bebida: Bebida) {
@@ -115,15 +175,35 @@ export function BarraApp() {
     setSesion((actual) => deshacerUltimo(actual, socioAbiertoId));
   }
 
-  function cobrar() {
-    if (!socioAbiertoId) return;
-    setSesion((actual) => cobrarSocio(actual, socioAbiertoId));
+  function aceptar(socioId: string) {
+    const resultado = aceptarConsumos(sesion, saldos, socioId);
+    if (resultado.importe <= 0) return;
+    setSesion(resultado.sesion);
+    setSaldos(resultado.saldos);
+    setAvisoCuenta(
+      `Aceptado. Se han descontado ${formatMoney(resultado.importe)} de tu saldo.`
+    );
+  }
+
+  function pasarACuenta(socioId: string) {
+    setSocioAbiertoId(null);
+    setVista("cuenta");
+    setMiSocioId(socioId);
+    setAvisoCuenta(null);
   }
 
   function confirmarCierre() {
     setSesion((actual) => cerrarSesion(actual));
     setSocioAbiertoId(null);
     setCerrando(false);
+    setVista("barra");
+    setAvisoCuenta(null);
+  }
+
+  function cambiarVista(nueva: Vista) {
+    setVista(nueva);
+    setAvisoCuenta(null);
+    if (nueva === "barra") setSocioAbiertoId(null);
   }
 
   if (!cargada) {
@@ -138,21 +218,14 @@ export function BarraApp() {
     );
   }
 
-  const socioAbierto = socioAbiertoId
-    ? SOCIOS.find((s) => s.id === socioAbiertoId) ?? null
-    : null;
-  const sociosConDeuda = SOCIOS.filter(
-    (s) => resumenSocio(sesion, s.id).pendiente > 0
-  ).length;
-
   const contenidoCerrado = (
     <>
       <View>
         <Text style={estilos.eyebrow}>BARRA CERRADA</Text>
         <Text style={estilos.titulo}>¿Abrimos?</Text>
         <Text style={estilos.intro}>
-          Abre la barra al llegar al local. Después solo tienes que tocar a un socio y
-          anotar lo que está bebiendo.
+          Abre la barra al llegar al local. Después toca a cada socio y anota lo que bebe:
+          lo acepta en «Mi cuenta» y se descuenta de su saldo.
         </Text>
       </View>
 
@@ -214,20 +287,20 @@ export function BarraApp() {
             <Text style={estilos.resumenValor}>{formatMoney(resumen.total)}</Text>
           </View>
           <View style={estilos.resumenFila}>
-            <Text style={estilos.resumenEtiqueta}>Cobrado</Text>
+            <Text style={estilos.resumenEtiqueta}>Aceptado</Text>
             <Text style={[estilos.resumenValor, estilos.verde]}>
-              {formatMoney(resumen.cobrado)}
+              {formatMoney(resumen.aceptado)}
             </Text>
           </View>
           <View style={estilos.resumenFila}>
-            <Text style={estilos.resumenEtiqueta}>Quedó pendiente</Text>
+            <Text style={estilos.resumenEtiqueta}>Sin aceptar</Text>
             <Text
               style={[
                 estilos.resumenValor,
-                resumen.pendiente > 0 && estilos.rojo,
+                resumen.porAceptar > 0 && estilos.rojo,
               ]}
             >
-              {formatMoney(resumen.pendiente)}
+              {formatMoney(resumen.porAceptar)}
             </Text>
           </View>
         </View>
@@ -251,52 +324,57 @@ export function BarraApp() {
       </View>
 
       <View style={estilos.hero}>
-        <Text style={estilos.heroEtiqueta}>POR COBRAR</Text>
+        <Text style={estilos.heroEtiqueta}>POR ACEPTAR</Text>
         <Text style={estilos.heroImporte} accessibilityLiveRegion="polite">
-          {formatMoney(resumen.pendiente)}
+          {formatMoney(resumen.porAceptar)}
         </Text>
         <View style={estilos.heroFila}>
           <View>
-            <Text style={estilos.heroMiniEtiqueta}>COBRADO</Text>
-            <Text style={estilos.heroMiniValor}>{formatMoney(resumen.cobrado)}</Text>
+            <Text style={estilos.heroMiniEtiqueta}>ACEPTADO</Text>
+            <Text style={estilos.heroMiniValor}>{formatMoney(resumen.aceptado)}</Text>
           </View>
           <View>
             <Text style={estilos.heroMiniEtiqueta}>CONSUMICIONES</Text>
             <Text style={estilos.heroMiniValor}>{resumen.consumiciones}</Text>
           </View>
           <View>
-            <Text style={estilos.heroMiniEtiqueta}>CON DEUDA</Text>
+            <Text style={estilos.heroMiniEtiqueta}>PENDIENTES</Text>
             <Text style={estilos.heroMiniValor}>
-              {sociosConDeuda} / {SOCIOS.length}
+              {pendientesSocios} / {SOCIOS.length}
             </Text>
           </View>
         </View>
       </View>
 
       <Text style={estilos.heroAyuda}>
-        Toca un socio para anotar lo que está bebiendo.
+        Toca un socio para anotar lo que bebe. Cada socio lo acepta en «Mi cuenta» y se
+        descuenta de su saldo.
       </Text>
 
       <View style={estilos.listaCab}>
         <Text style={estilos.seccion}>SOCIOS</Text>
-        <Text style={estilos.listaAyuda}>Toca para anotar o cobrar</Text>
+        <Text style={estilos.listaAyuda}>Toca para anotar o ver su cuenta</Text>
       </View>
 
       <View style={estilos.listaSocios}>
         {SOCIOS.map((socio) => {
-          const suyo = resumenSocio(sesion, socio.id);
+          const suyo = resumenSocio(sesion, saldos, socio.id);
           const apertura = esApertura(sesion, socio.id);
-          const debe = suyo.pendiente > 0;
+          const pendiente = suyo.porAceptar > 0;
 
-          const sub = debe
-            ? suyo.texto
-            : suyo.pagado > 0
-              ? "Ya pagó · al día"
-              : "Sin consumos";
+          const sub = `Saldo ${formatMoney(suyo.saldo)}${
+            pendiente
+              ? ` · ${suyo.consumicionesPorAceptar} por aceptar`
+              : suyo.aceptado > 0
+                ? " · al día"
+                : ""
+          }`;
 
-          const etiqueta = debe
-            ? `${socio.nombre}, debe ${formatMoney(suyo.pendiente)}. Toca para anotar`
-            : `${socio.nombre}, sin deuda. Toca para anotar`;
+          const etiqueta = `${socio.nombre}, saldo ${formatMoney(suyo.saldo)}${
+            pendiente
+              ? `, ${formatMoney(suyo.porAceptar)} por aceptar`
+              : ", sin consumos pendientes"
+          }. Toca para anotar o ver su cuenta.`;
 
           return (
             <Pressable
@@ -321,19 +399,33 @@ export function BarraApp() {
                     </View>
                   )}
                 </View>
-                <Text style={estilos.socioSub} numberOfLines={1}>
+                <Text
+                  style={[estilos.socioSub, suyo.saldo < 0 && estilos.socioSubRojo]}
+                  numberOfLines={1}
+                >
                   {sub}
                 </Text>
               </View>
               <View style={estilos.socioDerecha}>
-                {debe ? (
-                  <Text style={estilos.socioImporte}>{formatMoney(suyo.pendiente)}</Text>
+                {pendiente ? (
+                  <>
+                    <Text style={estilos.socioImporte}>
+                      {formatMoney(suyo.porAceptar)}
+                    </Text>
+                    <Text style={estilos.socioAnotar}>por aceptar</Text>
+                  </>
                 ) : (
-                  <Text style={estilos.socioAlDia}>
-                    {suyo.pagado > 0 ? "Pagado" : "Al día"}
-                  </Text>
+                  <>
+                    <Text
+                      style={
+                        suyo.aceptado > 0 ? estilos.socioAlDia : estilos.socioSin
+                      }
+                    >
+                      {suyo.aceptado > 0 ? "Al día" : "Sin consumos"}
+                    </Text>
+                    <Text style={estilos.socioAnotar}>anotar +</Text>
+                  </>
                 )}
-                <Text style={estilos.socioAnotar}>anotar +</Text>
               </View>
             </Pressable>
           );
@@ -355,26 +447,63 @@ export function BarraApp() {
             <Text style={estilos.marcaSub}>Barra · socios</Text>
           </View>
 
-          {sesion.abierta ? (
-            <View style={estilos.cabeceraDer}>
-              <View style={estilos.abiertaPill}>
-                <View style={estilos.punto} />
-                <Text style={estilos.abiertaPillTexto}>ABIERTA</Text>
+          <View style={estilos.cabeceraDer}>
+            <Pressable
+              onPress={() => setPreciosAbiertos(true)}
+              accessibilityRole="button"
+              accessibilityLabel="Configurar precios"
+              style={({ pressed }) => [estilos.cerrarBtn, pressed && estilos.pulsado]}
+            >
+              <Text style={estilos.cerrarBtnTexto}>Precios</Text>
+            </Pressable>
+            {sesion.abierta ? (
+              <>
+                <View style={estilos.abiertaPill}>
+                  <View style={estilos.punto} />
+                  <Text style={estilos.abiertaPillTexto}>ABIERTA</Text>
+                </View>
+                <Pressable
+                  onPress={() => setCerrando(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Cerrar barra"
+                  style={({ pressed }) => [estilos.cerrarBtn, pressed && estilos.pulsado]}
+                >
+                  <Text style={estilos.cerrarBtnTexto}>Cerrar</Text>
+                </Pressable>
+              </>
+            ) : (
+              <View style={estilos.demoPill}>
+                <Text style={estilos.demoPillTexto}>DEMO</Text>
               </View>
-              <Pressable
-                onPress={() => setCerrando(true)}
-                accessibilityRole="button"
-                accessibilityLabel="Cerrar barra"
-                style={({ pressed }) => [estilos.cerrarBtn, pressed && estilos.pulsado]}
-              >
-                <Text style={estilos.cerrarBtnTexto}>Cerrar</Text>
-              </Pressable>
-            </View>
-          ) : (
-            <View style={estilos.demoPill}>
-              <Text style={estilos.demoPillTexto}>DEMO</Text>
-            </View>
-          )}
+            )}
+          </View>
+        </View>
+
+        <View style={estilos.tabs}>
+          <Pressable
+            onPress={() => cambiarVista("barra")}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: vista === "barra" }}
+            style={[estilos.tab, vista === "barra" && estilos.tabActiva]}
+          >
+            <Text
+              style={[estilos.tabTexto, vista === "barra" && estilos.tabTextoActivo]}
+            >
+              Barra
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => cambiarVista("cuenta")}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: vista === "cuenta" }}
+            style={[estilos.tab, vista === "cuenta" && estilos.tabActiva]}
+          >
+            <Text
+              style={[estilos.tabTexto, vista === "cuenta" && estilos.tabTextoActivo]}
+            >
+              Mi cuenta
+            </Text>
+          </Pressable>
         </View>
 
         <ScrollView
@@ -385,7 +514,29 @@ export function BarraApp() {
           ]}
           showsVerticalScrollIndicator={false}
         >
-          {sesion.abierta ? contenidoAbierto : contenidoCerrado}
+          {vista === "cuenta" ? (
+            <MiCuenta
+              socioId={miSocioId}
+              sesion={sesion}
+              saldos={saldos}
+              aviso={avisoCuenta}
+              onElegir={(socioId) => {
+                setMiSocioId(socioId);
+                setAvisoCuenta(null);
+              }}
+              onAceptar={() => {
+                if (miSocioId) aceptar(miSocioId);
+              }}
+              onCambiar={() => {
+                setMiSocioId(null);
+                setAvisoCuenta(null);
+              }}
+            />
+          ) : sesion.abierta ? (
+            contenidoAbierto
+          ) : (
+            contenidoCerrado
+          )}
         </ScrollView>
       </View>
 
@@ -393,20 +544,34 @@ export function BarraApp() {
         <HojaSocio
           socio={socioAbierto}
           sesion={sesion}
+          saldos={saldos}
+          precios={precios}
+          manualInicial={consulta.manual}
           onCerrar={() => setSocioAbiertoId(null)}
           onAnotar={anotar}
           onDeshacer={deshacer}
-          onCobrar={cobrar}
+          onPasarACuenta={() => pasarACuenta(socioAbierto.id)}
         />
       )}
 
       <ModalCerrar
         visible={cerrando}
-        pendiente={resumen.pendiente}
-        cobrado={resumen.cobrado}
+        porAceptar={resumen.porAceptar}
+        aceptado={resumen.aceptado}
         onSeguir={() => setCerrando(false)}
         onCerrar={confirmarCierre}
       />
+
+      {preciosAbiertos && (
+        <ModalPrecios
+          precios={precios}
+          onCerrar={() => setPreciosAbiertos(false)}
+          onGuardar={(nuevos) => {
+            setPrecios(nuevos);
+            setPreciosAbiertos(false);
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -443,12 +608,12 @@ const estilos = StyleSheet.create({
   },
   cabecera: {
     backgroundColor: colors.tinta,
-    paddingHorizontal: 20,
-    paddingBottom: 16,
+    paddingHorizontal: 16,
+    paddingBottom: 14,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 12,
+    gap: 8,
   },
   marca: {
     color: colors.ambar,
@@ -467,7 +632,7 @@ const estilos = StyleSheet.create({
   cabeceraDer: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
+    gap: 5,
   },
   abiertaPill: {
     flexDirection: "row",
@@ -496,12 +661,12 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(255, 253, 248, 0.25)",
     borderRadius: 999,
-    paddingHorizontal: 11,
+    paddingHorizontal: 9,
     paddingVertical: 6,
   },
   cerrarBtnTexto: {
     color: colors.crema,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: "700",
   },
   demoPill: {
@@ -517,12 +682,38 @@ const estilos = StyleSheet.create({
     fontWeight: "800",
     letterSpacing: 1.2,
   },
+  tabs: {
+    flexDirection: "row",
+    gap: 8,
+    paddingHorizontal: 18,
+    paddingTop: 12,
+    paddingBottom: 4,
+    backgroundColor: colors.papel,
+  },
+  tab: {
+    flex: 1,
+    alignItems: "center",
+    paddingVertical: 9,
+    borderRadius: 999,
+    backgroundColor: "rgba(23, 18, 16, 0.06)",
+  },
+  tabActiva: {
+    backgroundColor: colors.tinta,
+  },
+  tabTexto: {
+    color: colors.gris,
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  tabTextoActivo: {
+    color: colors.crema,
+  },
   scroll: {
     flex: 1,
   },
   contenido: {
     paddingHorizontal: 18,
-    paddingTop: 18,
+    paddingTop: 14,
     gap: 12,
   },
   eyebrow: {
@@ -709,6 +900,7 @@ const estilos = StyleSheet.create({
   heroAyuda: {
     color: colors.gris,
     fontSize: 11,
+    lineHeight: 15.5,
     marginTop: -4,
   },
   listaCab: {
@@ -780,17 +972,26 @@ const estilos = StyleSheet.create({
     fontSize: 10.5,
     marginTop: 2,
   },
+  socioSubRojo: {
+    color: colors.rojo,
+    fontWeight: "700",
+  },
   socioDerecha: {
     alignItems: "flex-end",
   },
   socioImporte: {
     color: colors.tinta,
-    fontSize: 14.5,
+    fontSize: 14,
     fontWeight: "800",
     fontVariant: ["tabular-nums"],
   },
   socioAlDia: {
     color: colors.lupulo,
+    fontSize: 10.5,
+    fontWeight: "700",
+  },
+  socioSin: {
+    color: colors.gris2,
     fontSize: 10.5,
     fontWeight: "700",
   },

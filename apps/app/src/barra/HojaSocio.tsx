@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Modal,
   Platform,
@@ -5,6 +6,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from "react-native";
 import { formatMoney } from "@cervia/core";
@@ -12,44 +14,87 @@ import { colors } from "@cervia/ui";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Avatar } from "./Avatar";
 import {
-  BEBIDAS,
+  bebidaGrifo,
+  bebidaManual,
   esApertura,
+  parsePrecio,
+  precioATexto,
   precioParaSocio,
   resumenSocio,
   totalLinea,
   type Bebida,
+  type PreciosBarra,
+  type Saldos,
   type SesionBarra,
   type Socio,
 } from "./model";
 
+type TipoManual = "Botella" | "Cata";
+
+function tipoManualDesde(valor: string | null | undefined): TipoManual | null {
+  if (valor === "botella") return "Botella";
+  if (valor === "cata") return "Cata";
+  return null;
+}
+
 export function HojaSocio({
   socio,
   sesion,
+  saldos,
+  precios,
+  manualInicial,
   onCerrar,
   onAnotar,
   onDeshacer,
-  onCobrar,
+  onPasarACuenta,
 }: {
   socio: Socio;
   sesion: SesionBarra;
+  saldos: Saldos;
+  precios: PreciosBarra;
+  manualInicial?: string | null;
   onCerrar: () => void;
   onAnotar: (bebida: Bebida) => void;
   onDeshacer: () => void;
-  onCobrar: () => void;
+  onPasarACuenta: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const apertura = esApertura(sesion, socio.id);
-  const resumen = resumenSocio(sesion, socio.id);
-  const lineas = sesion.consumos.filter(
-    (consumo) => consumo.socioId === socio.id && !consumo.pagado
+  const resumen = resumenSocio(sesion, saldos, socio.id);
+  const pendientes = sesion.consumos.filter(
+    (consumo) => consumo.socioId === socio.id && !consumo.aceptado
   );
 
-  const etiqueta =
-    resumen.pendiente > 0
-      ? "DEBE AHORA"
-      : resumen.pagado > 0
-        ? "AL DÍA"
-        : "SIN CONSUMOS";
+  const [manual, setManual] = useState<{ tipo: TipoManual; precio: string } | null>(() => {
+    const tipo = tipoManualDesde(manualInicial);
+    if (!tipo) return null;
+    const base = tipo === "Botella" ? precios.botella : precios.cata;
+    return { tipo, precio: precioATexto(base) };
+  });
+  const [errorManual, setErrorManual] = useState<string | null>(null);
+
+  function abrirManual(tipo: TipoManual) {
+    const base = tipo === "Botella" ? precios.botella : precios.cata;
+    setErrorManual(null);
+    setManual({ tipo, precio: precioATexto(base) });
+  }
+
+  function cerrarManual() {
+    setErrorManual(null);
+    setManual(null);
+  }
+
+  function confirmarManual() {
+    if (!manual) return;
+    const precio = parsePrecio(manual.precio);
+    if (precio === null) {
+      setErrorManual("Escribe un precio mayor que 0.");
+      return;
+    }
+    onAnotar(bebidaManual(manual.tipo, precio));
+    setErrorManual(null);
+    setManual(null);
+  }
 
   return (
     <Modal
@@ -81,7 +126,7 @@ export function HojaSocio({
                 <Text style={[estilos.sub, apertura && estilos.subApertura]}>
                   {apertura
                     ? "Abre la barra · −50 % en sus consumiciones"
-                    : "Toca una bebida para anotarla"}
+                    : "Anota lo que bebe; lo acepta en «Mi cuenta»"}
                 </Text>
               </View>
               <Pressable
@@ -94,72 +139,169 @@ export function HojaSocio({
               </Pressable>
             </View>
 
-            <View style={estilos.deuda}>
-              <View style={estilos.deudaTexto}>
-                <Text style={estilos.deudaEtiqueta}>{etiqueta}</Text>
+            <View style={estilos.saldo}>
+              <View style={estilos.saldoTexto}>
+                <Text style={estilos.saldoEtiqueta}>SALDO EN SU CUENTA</Text>
                 <Text
                   style={[
-                    estilos.deudaImporte,
-                    resumen.pendiente === 0 && estilos.deudaImporteCero,
+                    estilos.saldoImporte,
+                    resumen.saldo < 0 && estilos.saldoNegativo,
                   ]}
                   accessibilityLiveRegion="polite"
                 >
-                  {formatMoney(resumen.pendiente)}
+                  {formatMoney(resumen.saldo)}
+                </Text>
+                <Text style={estilos.saldoDetalle}>
+                  {resumen.aceptado > 0
+                    ? `Aceptado en esta barra: ${formatMoney(resumen.aceptado)}`
+                    : "Aún no ha aceptado consumos"}
                 </Text>
               </View>
-              {resumen.pagado > 0 && (
-                <View style={estilos.pagadoChip}>
-                  <Text style={estilos.pagadoChipTexto}>
-                    Ya pagó {formatMoney(resumen.pagado)}
+              {resumen.porAceptar > 0 && (
+                <View style={estilos.porAceptarChip}>
+                  <Text style={estilos.porAceptarChipTexto}>
+                    Por aceptar{"\n"}
+                    {formatMoney(resumen.porAceptar)}
                   </Text>
                 </View>
               )}
             </View>
 
-            <Text style={estilos.seccion}>ANOTAR CONSUMO</Text>
-            <View style={estilos.bebidas}>
-              {BEBIDAS.map((bebida) => {
-                const precio = precioParaSocio(bebida.precio, apertura);
-                return (
-                  <Pressable
-                    key={bebida.id}
-                    onPress={() => onAnotar(bebida)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Anotar ${bebida.nombre} a ${socio.nombre}, ${formatMoney(precio)}`}
-                    style={({ pressed }) => [
-                      estilos.bebida,
-                      pressed && estilos.bebidaPulsada,
-                    ]}
-                  >
-                    <View style={estilos.bebidaInfo}>
-                      <Text style={estilos.bebidaNombre}>{bebida.nombre}</Text>
-                      <View style={estilos.precioFila}>
-                        <Text style={estilos.bebidaPrecio}>{formatMoney(precio)}</Text>
-                        {apertura && (
-                          <Text style={estilos.bebidaAntes}>
-                            {formatMoney(bebida.precio)}
-                          </Text>
-                        )}
-                      </View>
-                    </View>
-                    <View style={estilos.mas}>
-                      <Text style={estilos.masTexto}>+</Text>
-                    </View>
-                  </Pressable>
-                );
-              })}
+            <Text style={estilos.seccion}>GRIFOS · CAÑA O PINTA</Text>
+            <View style={estilos.grifos}>
+              {precios.grifos.map((grifo) => (
+                <View key={grifo.id} style={estilos.grifoFila}>
+                  <View style={estilos.grifoInfo}>
+                    <Text style={estilos.grifoNumero}>Grifo {grifo.numero}</Text>
+                    <Text style={estilos.grifoNombre} numberOfLines={1}>
+                      {grifo.nombre}
+                    </Text>
+                  </View>
+
+                  {(["cana", "pinta"] as const).map((formato) => {
+                    const bebida = bebidaGrifo(grifo, formato);
+                    const precio = precioParaSocio(bebida.precio, apertura);
+                    return (
+                      <Pressable
+                        key={formato}
+                        onPress={() => onAnotar(bebida)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Anotar ${bebida.nombre} a ${socio.nombre}, ${formatMoney(precio)}`}
+                        style={({ pressed }) => [
+                          estilos.grifoBoton,
+                          pressed && estilos.grifoBotonPulsado,
+                        ]}
+                      >
+                        <Text style={estilos.grifoFormato}>
+                          {formato === "cana" ? "Caña" : "Pinta"}
+                        </Text>
+                        <View style={estilos.grifoPrecioFila}>
+                          <Text style={estilos.grifoPrecio}>{formatMoney(precio)}</Text>
+                          {apertura && (
+                            <Text style={estilos.grifoAntes}>
+                              {formatMoney(bebida.precio)}
+                            </Text>
+                          )}
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
             </View>
 
-            <Text style={estilos.seccion}>SU CUENTA</Text>
-            {lineas.length === 0 ? (
+            <Text style={estilos.seccion}>BOTELLA O CATA · PRECIO A MANO</Text>
+            {manual ? (
+              <View style={estilos.manualPanel}>
+                <View style={estilos.manualCab}>
+                  <Text style={estilos.manualTitulo}>{manual.tipo} · precio a mano</Text>
+                  <Pressable
+                    onPress={cerrarManual}
+                    accessibilityRole="button"
+                    accessibilityLabel="Cancelar precio manual"
+                  >
+                    <Text style={estilos.manualCancelar}>Cancelar</Text>
+                  </Pressable>
+                </View>
+                <View style={estilos.manualFila}>
+                  <TextInput
+                    value={manual.precio}
+                    onChangeText={(texto) => {
+                      setManual({ ...manual, precio: texto });
+                      if (errorManual) setErrorManual(null);
+                    }}
+                    keyboardType="decimal-pad"
+                    placeholder="0,00"
+                    placeholderTextColor={colors.gris2}
+                    autoFocus
+                    selectTextOnFocus
+                    accessibilityLabel={`Precio de ${manual.tipo.toLowerCase()}`}
+                    style={estilos.manualInput}
+                  />
+                  <Text style={estilos.manualEuro}>€</Text>
+                  <Pressable
+                    onPress={confirmarManual}
+                    accessibilityRole="button"
+                    style={({ pressed }) => [estilos.manualAnotar, pressed && estilos.pulsado]}
+                  >
+                    <Text style={estilos.manualAnotarTexto}>Anotar</Text>
+                  </Pressable>
+                </View>
+                {errorManual ? (
+                  <Text style={estilos.manualError}>{errorManual}</Text>
+                ) : (
+                  <Text style={estilos.manualAyuda}>
+                    {apertura
+                      ? "Precio base; como abre la barra se aplicará −50 %."
+                      : "Escribe el precio y pulsa Anotar."}
+                  </Text>
+                )}
+              </View>
+            ) : (
+              <View style={estilos.manualBotones}>
+                {(["Botella", "Cata"] as const).map((tipo) => {
+                  const base = tipo === "Botella" ? precios.botella : precios.cata;
+                  const precio = precioParaSocio(base, apertura);
+                  return (
+                    <Pressable
+                      key={tipo}
+                      onPress={() => abrirManual(tipo)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Anotar ${tipo.toLowerCase()} con precio a mano`}
+                      style={({ pressed }) => [
+                        estilos.manualBoton,
+                        pressed && estilos.grifoBotonPulsado,
+                      ]}
+                    >
+                      <View style={estilos.bebidaInfo}>
+                        <Text style={estilos.manualBotonNombre}>{tipo}</Text>
+                        <View style={estilos.precioFila}>
+                          <Text style={estilos.bebidaPrecio}>{formatMoney(precio)}</Text>
+                          {apertura && (
+                            <Text style={estilos.bebidaAntes}>{formatMoney(base)}</Text>
+                          )}
+                        </View>
+                        <Text style={estilos.manualPista}>tocar para escribir el precio</Text>
+                      </View>
+                      <View style={estilos.mas}>
+                        <Text style={estilos.manualMasTexto}>€</Text>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+
+            <Text style={estilos.seccion}>PENDIENTE DE ACEPTAR</Text>
+            {pendientes.length === 0 ? (
               <Text style={estilos.vacio}>
-                {resumen.pagado > 0
-                  ? "Todo cobrado. Si pide algo más, se suma aquí."
+                {resumen.aceptado > 0
+                  ? "Nada pendiente. Lo aceptado ya está descontado de su saldo."
                   : "Todavía no ha consumido nada."}
               </Text>
             ) : (
               <View style={estilos.lineas}>
-                {lineas.map((linea) => (
+                {pendientes.map((linea) => (
                   <View key={linea.id} style={estilos.linea}>
                     <View style={estilos.lineaInfo}>
                       <Text style={estilos.lineaNombre}>
@@ -177,26 +319,26 @@ export function HojaSocio({
               </View>
             )}
 
+            {resumen.aceptado > 0 && (
+              <Text style={estilos.aceptadoNota}>
+                Ya aceptado en esta barra: {formatMoney(resumen.aceptado)}
+              </Text>
+            )}
+
             <View style={estilos.acciones}>
               <Pressable
-                onPress={onCobrar}
-                disabled={resumen.pendiente <= 0}
+                onPress={onPasarACuenta}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: resumen.pendiente <= 0 }}
-                style={({ pressed }) => [
-                  estilos.cobrar,
-                  resumen.pendiente <= 0 && estilos.desactivado,
-                  pressed && estilos.pulsado,
-                ]}
+                style={({ pressed }) => [estilos.pasar, pressed && estilos.pulsado]}
               >
-                <Text style={estilos.cobrarTexto}>
-                  {resumen.pendiente > 0
-                    ? `Cobrar ${formatMoney(resumen.pendiente)}`
-                    : "Nada que cobrar"}
+                <Text style={estilos.pasarTexto}>
+                  {pendientes.length > 0
+                    ? "Pasar a «Mi cuenta» para que acepte"
+                    : "Abrir «Mi cuenta»"}
                 </Text>
               </Pressable>
 
-              {resumen.consumiciones > 0 && (
+              {pendientes.length > 0 && (
                 <Pressable
                   onPress={onDeshacer}
                   accessibilityRole="button"
@@ -206,6 +348,11 @@ export function HojaSocio({
                 </Pressable>
               )}
             </View>
+
+            <Text style={estilos.notaAceptar}>
+              El socio ve su saldo y acepta en «Mi cuenta». Al aceptar, el importe se descuenta
+              de su cuenta.
+            </Text>
           </ScrollView>
         </View>
       </View>
@@ -225,7 +372,7 @@ const estilos = StyleSheet.create({
   hoja: {
     width: "100%",
     maxWidth: 480,
-    maxHeight: "91%",
+    maxHeight: "92%",
     backgroundColor: colors.crema,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
@@ -260,7 +407,7 @@ const estilos = StyleSheet.create({
   },
   sub: {
     color: colors.gris,
-    fontSize: 11,
+    fontSize: 10.5,
     lineHeight: 15,
     marginTop: 2,
   },
@@ -280,7 +427,7 @@ const estilos = StyleSheet.create({
     fontSize: 11,
     fontWeight: "700",
   },
-  deuda: {
+  saldo: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -291,16 +438,16 @@ const estilos = StyleSheet.create({
     paddingVertical: 12,
     marginTop: 14,
   },
-  deudaTexto: {
+  saldoTexto: {
     flex: 1,
   },
-  deudaEtiqueta: {
+  saldoEtiqueta: {
     color: colors.ambar,
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 1.4,
   },
-  deudaImporte: {
+  saldoImporte: {
     color: colors.crema,
     fontFamily: SERIF,
     fontSize: 32,
@@ -308,23 +455,28 @@ const estilos = StyleSheet.create({
     marginTop: 1,
     fontVariant: ["tabular-nums"],
   },
-  deudaImporteCero: {
+  saldoNegativo: {
+    color: "#ffb4a4",
+  },
+  saldoDetalle: {
     color: "rgba(255, 243, 220, 0.5)",
-  },
-  pagadoChip: {
-    backgroundColor: "rgba(111, 140, 78, 0.2)",
-    borderWidth: 1,
-    borderColor: "rgba(111, 140, 78, 0.35)",
-    borderRadius: 999,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    maxWidth: 140,
-  },
-  pagadoChipTexto: {
-    color: "#cfe0b9",
     fontSize: 9.5,
-    fontWeight: "700",
+    marginTop: 2,
+  },
+  porAceptarChip: {
+    backgroundColor: "rgba(227, 161, 40, 0.2)",
+    borderWidth: 1,
+    borderColor: "rgba(227, 161, 40, 0.45)",
+    borderRadius: 12,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+  },
+  porAceptarChipTexto: {
+    color: colors.ambar2,
+    fontSize: 9.5,
+    fontWeight: "800",
     textAlign: "center",
+    lineHeight: 13,
   },
   seccion: {
     color: colors.cobre,
@@ -334,14 +486,144 @@ const estilos = StyleSheet.create({
     marginTop: 16,
     marginBottom: 8,
   },
-  bebidas: {
+  grifos: {
+    gap: 7,
+  },
+  grifoFila: {
     flexDirection: "row",
-    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 7,
+    backgroundColor: colors.papel,
+    borderWidth: 1,
+    borderColor: colors.linea,
+    borderRadius: 13,
+    paddingHorizontal: 9,
+    paddingVertical: 7,
+    minHeight: 54,
+  },
+  grifoInfo: {
+    width: 88,
+  },
+  grifoNumero: {
+    color: colors.tinta,
+    fontSize: 10.5,
+    fontWeight: "800",
+  },
+  grifoNombre: {
+    color: colors.gris,
+    fontSize: 9,
+    marginTop: 1,
+  },
+  grifoBoton: {
+    flex: 1,
+    alignItems: "center",
+    backgroundColor: colors.crema,
+    borderWidth: 1,
+    borderColor: colors.linea,
+    borderRadius: 10,
+    paddingHorizontal: 6,
+    paddingVertical: 6,
+  },
+  grifoBotonPulsado: {
+    borderColor: colors.ambar,
+    backgroundColor: "rgba(227, 161, 40, 0.12)",
+  },
+  grifoFormato: {
+    color: colors.gris,
+    fontSize: 9,
+    fontWeight: "700",
+  },
+  grifoPrecioFila: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: 4,
+    marginTop: 1,
+  },
+  grifoPrecio: {
+    color: colors.cobre,
+    fontSize: 11.5,
+    fontWeight: "800",
+  },
+  grifoAntes: {
+    color: colors.gris2,
+    fontSize: 8.5,
+    textDecorationLine: "line-through",
+  },
+  manualPanel: {
+    backgroundColor: colors.papel,
+    borderWidth: 1,
+    borderColor: colors.ambar,
+    borderRadius: 13,
+    padding: 10,
+  },
+  manualCab: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: 8,
   },
-  bebida: {
-    width: "48%",
-    flexGrow: 1,
+  manualTitulo: {
+    color: colors.tinta,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  manualCancelar: {
+    color: colors.cobre,
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  manualFila: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginTop: 8,
+  },
+  manualInput: {
+    flex: 1,
+    backgroundColor: colors.crema,
+    borderWidth: 1,
+    borderColor: colors.linea,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    color: colors.tinta,
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  manualEuro: {
+    color: colors.gris,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  manualAnotar: {
+    backgroundColor: colors.ambar,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  manualAnotarTexto: {
+    color: colors.tinta,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  manualAyuda: {
+    color: colors.gris,
+    fontSize: 9.5,
+    lineHeight: 14,
+    marginTop: 6,
+  },
+  manualError: {
+    color: colors.rojo,
+    fontSize: 9.5,
+    fontWeight: "700",
+    marginTop: 6,
+  },
+  manualBotones: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  manualBoton: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -352,20 +634,22 @@ const estilos = StyleSheet.create({
     borderRadius: 13,
     paddingHorizontal: 10,
     paddingVertical: 9,
-    minHeight: 58,
+    minHeight: 64,
   },
-  bebidaPulsada: {
-    borderColor: colors.ambar,
-    backgroundColor: "rgba(227, 161, 40, 0.12)",
+  manualBotonNombre: {
+    color: colors.tinta,
+    fontSize: 13.5,
+    fontWeight: "700",
+  },
+  manualPista: {
+    color: colors.cobre,
+    fontSize: 8.5,
+    fontWeight: "700",
+    marginTop: 2,
   },
   bebidaInfo: {
     flex: 1,
     minWidth: 0,
-  },
-  bebidaNombre: {
-    color: colors.tinta,
-    fontSize: 13.5,
-    fontWeight: "700",
   },
   precioFila: {
     flexDirection: "row",
@@ -392,11 +676,11 @@ const estilos = StyleSheet.create({
     justifyContent: "center",
     flexShrink: 0,
   },
-  masTexto: {
+  manualMasTexto: {
     color: colors.tinta,
-    fontSize: 16,
+    fontSize: 12,
     fontWeight: "800",
-    lineHeight: 18,
+    lineHeight: 14,
   },
   vacio: {
     color: colors.gris,
@@ -440,23 +724,25 @@ const estilos = StyleSheet.create({
     fontWeight: "800",
     fontVariant: ["tabular-nums"],
   },
+  aceptadoNota: {
+    color: colors.gris,
+    fontSize: 10,
+    marginTop: 7,
+  },
   acciones: {
     gap: 8,
     marginTop: 16,
   },
-  cobrar: {
+  pasar: {
     backgroundColor: colors.ambar,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: "center",
   },
-  cobrarTexto: {
+  pasarTexto: {
     color: colors.tinta,
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: "800",
-  },
-  desactivado: {
-    opacity: 0.4,
   },
   deshacer: {
     borderWidth: 1,
@@ -469,6 +755,12 @@ const estilos = StyleSheet.create({
     color: colors.tinta,
     fontSize: 12,
     fontWeight: "700",
+  },
+  notaAceptar: {
+    color: colors.gris2,
+    fontSize: 9.5,
+    lineHeight: 14,
+    marginTop: 10,
   },
   pulsado: {
     opacity: 0.82,
